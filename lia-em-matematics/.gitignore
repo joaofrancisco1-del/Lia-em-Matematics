@@ -1,0 +1,4 @@
+# Construct 3 editor UI state files
+*.uistate.json
+uistate.json
+**/uistate/

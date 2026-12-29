@@ -1,0 +1,304 @@
+{
+  "prologo_1": [
+    {
+      "quem": "Lia",
+      "expressao": "preocupada",
+      "retrato": "lia_preocupada",
+      "texto": "De novo essa conta... Acho que matemática não é pra mim."
+    },
+    {
+      "quem": "Lia",
+      "expressao": "surpresa",
+      "retrato": "lia_surpresa",
+      "texto": "Ué, de quem é este caderno?"
+    }
+  ],
+  "prologo_2": [
+    {
+      "quem": "Lia",
+      "expressao": "neutra",
+      "retrato": "lia_neutra",
+      "texto": "Uma vez um... é um."
+    }
+  ],
+  "prologo_3": [
+    {
+      "quem": "Lia",
+      "expressao": "surpresa",
+      "retrato": "lia_surpresa",
+      "texto": "Aaaah! O que está acontecendo?!"
+    }
+  ],
+  "zona1": [
+    {
+      "quem": "Arquimedes",
+      "expressao": "preocupado",
+      "retrato": "arq_preocupado",
+      "texto": "Calma, respire! Você caiu, mas caiu na grama."
+    },
+    {
+      "quem": "Lia",
+      "expressao": "surpresa",
+      "retrato": "lia_surpresa",
+      "texto": "Quem é o senhor? Onde eu estou?"
+    },
+    {
+      "quem": "Arquimedes",
+      "expressao": "neutro",
+      "retrato": "arq_neutro",
+      "texto": "Você está no mundo Matematics! Nele, tudo o que você faz é usando matemática. Estou aqui há dois anos procurando uma saída..."
+    },
+    {
+      "quem": "Lia",
+      "expressao": "surpresa",
+      "retrato": "lia_surpresa",
+      "texto": "Dois anos?! Eu preciso voltar pra casa!"
+    },
+    {
+      "quem": "Arquimedes",
+      "expressao": "preocupado",
+      "retrato": "arq_preocupado",
+      "texto": "A saída é o Portal do Igual. Mas o Borrão anda apagando os sinais e quebrando os caminhos."
+    },
+    {
+      "quem": "Arquimedes",
+      "expressao": "neutro",
+      "retrato": "arq_neutro",
+      "texto": "Depois do bosque dorme a Espada Unitária. Sem ela, ninguém passa."
+    },
+    {
+      "quem": "Lia",
+      "expressao": "preocupada",
+      "retrato": "lia_preocupada",
+      "texto": "Mas eu não sou boa em matemática..."
+    },
+    {
+      "quem": "Arquimedes",
+      "expressao": "feliz",
+      "retrato": "arq_feliz",
+      "texto": "Ainda não acabou de aprender, só isso. Leve o Bracelete do Igual e este medalhão. Por ele eu falo com você."
+    }
+  ],
+  "placa1": [
+    {
+      "quem": "Placa",
+      "expressao": "placa",
+      "retrato": "placa",
+      "texto": "Ande com WASD ou as setas. Aperte F perto de pessoas e objetos para interagir."
+    }
+  ],
+  "placa2": [
+    {
+      "quem": "Placa",
+      "expressao": "placa",
+      "retrato": "placa",
+      "texto": "Segure Shift para correr."
+    }
+  ],
+  "mancha": [
+    {
+      "quem": "Lia",
+      "expressao": "surpresa",
+      "retrato": "lia_surpresa",
+      "texto": "Que tinta é essa?"
+    },
+    {
+      "quem": "Arquimedes",
+      "expressao": "preocupado",
+      "retrato": "arq_preocupado",
+      "texto": "Rastro do Borrão. Onde ele passa, as contas desandam."
+    }
+  ],
+  "ponte_antes": [
+    {
+      "quem": "Arquimedes",
+      "expressao": "neutro",
+      "retrato": "arq_neutro",
+      "texto": "A ponte perdeu o sinal. Chegue perto e aperte Espaço para dar um impulso!"
+    }
+  ],
+  "ponte_depois": [
+    {
+      "quem": "Arquimedes",
+      "expressao": "feliz",
+      "retrato": "arq_feliz",
+      "texto": "Isso! Meu joelho jamais faria essa."
+    }
+  ],
+  "pedra_antes": [
+    {
+      "quem": "Arquimedes",
+      "expressao": "neutro",
+      "retrato": "arq_neutro",
+      "texto": "Essa pedra treina escudos. Segure E ou Z quando o anel chegar."
+    }
+  ],
+  "pedra_ok": [
+    {
+      "quem": "Arquimedes",
+      "expressao": "feliz",
+      "retrato": "arq_feliz",
+      "texto": "Muito bem! O que bate no Igual volta por igual."
+    }
+  ],
+  "portao_intro": [
+    {
+      "quem": "Lia",
+      "expressao": "surpresa",
+      "retrato": "lia_surpresa",
+      "texto": "Quatro fechaduras... e nenhuma chave?"
+    },
+    {
+      "quem": "Arquimedes",
+      "expressao": "neutro",
+      "retrato": "arq_neutro",
+      "texto": "As chaves são contas. Role os dados e escolha o sinal."
+    }
+  ],
+  "portao_erro": [
+    {
+      "quem": "Arquimedes",
+      "expressao": "neutro",
+      "retrato": "arq_neutro",
+      "texto": "Quase! Essa conta dá [resultado]. A runa pede [alvo]."
+    }
+  ],
+  "portao_fim": [
+    {
+      "quem": "Arquimedes",
+      "expressao": "feliz",
+      "retrato": "arq_feliz",
+      "texto": "Um número dividido por ele mesmo dá 1. Guarde isso!"
+    }
+  ],
+  "espada": [
+    {
+      "quem": "Lia",
+      "expressao": "surpresa",
+      "retrato": "lia_surpresa",
+      "texto": "É uma espada... ou um número um?"
+    },
+    {
+      "quem": "Arquimedes",
+      "expressao": "neutro",
+      "retrato": "arq_neutro",
+      "texto": "Os dois. Todo número inteiro começa juntando uns."
+    },
+    {
+      "quem": "Lia",
+      "expressao": "determinada",
+      "retrato": "lia_determinada",
+      "texto": "Ela acendeu pra mim!"
+    },
+    {
+      "quem": "Arquimedes",
+      "expressao": "feliz",
+      "retrato": "arq_feliz",
+      "texto": "Faz um ano que desisti de ver esse brilho... Com ela você pode somar ou tirar 1 do resultado."
+    }
+  ],
+  "tobias_intro": [
+    {
+      "quem": "Tobias",
+      "expressao": "ataque",
+      "retrato": "tobias_ataque",
+      "texto": "CONTA... NÃO FECHA... NINGUÉM... PASSA!"
+    },
+    {
+      "quem": "Arquimedes",
+      "expressao": "preocupado",
+      "retrato": "arq_preocupado",
+      "texto": "É o Tobias, o guardião! O Borrão apagou o Igual dele. Não é para machucar, é para equilibrar."
+    }
+  ],
+  "bat_exato": [
+    {
+      "quem": "Lia",
+      "expressao": "determinada",
+      "retrato": "lia_determinada",
+      "texto": "Conta certa! Super efetivo!"
+    }
+  ],
+  "bat_quase": [
+    {
+      "quem": "Arquimedes",
+      "expressao": "neutro",
+      "retrato": "arq_neutro",
+      "texto": "Passou perto! Confira a conta."
+    }
+  ],
+  "bat_longe": [
+    {
+      "quem": "Arquimedes",
+      "expressao": "neutro",
+      "retrato": "arq_neutro",
+      "texto": "Essa conta deu [resultado]. O alvo é [alvo]."
+    }
+  ],
+  "bat_def_ok": [
+    {
+      "quem": "Lia",
+      "expressao": "feliz",
+      "retrato": "lia_feliz",
+      "texto": "Bloqueio perfeito!"
+    }
+  ],
+  "bat_zero": [
+    {
+      "quem": "Arquimedes",
+      "expressao": "feliz",
+      "retrato": "arq_feliz",
+      "texto": "Errar faz parte de aprender. Respire. Vamos de novo?"
+    }
+  ],
+  "final_1": [
+    {
+      "quem": "Tobias",
+      "expressao": "curado",
+      "retrato": "tobias_curado",
+      "texto": "Igual... voltou. Obrigado, pequena."
+    }
+  ],
+  "final_2": [
+    {
+      "quem": "Lia",
+      "expressao": "feliz",
+      "retrato": "lia_feliz",
+      "texto": "Eu fiz as contas. Eu consegui!"
+    },
+    {
+      "quem": "Arquimedes",
+      "expressao": "feliz",
+      "retrato": "arq_feliz",
+      "texto": "E me fez voltar a tentar."
+    }
+  ],
+  "final_3": [
+    {
+      "quem": "Arquimedes",
+      "expressao": "preocupado",
+      "retrato": "arq_preocupado",
+      "texto": "Onde achou isso? Esse caderno é meu. Perdi no dia em que caí aqui."
+    },
+    {
+      "quem": "Lia",
+      "expressao": "surpresa",
+      "retrato": "lia_surpresa",
+      "texto": "Então como ele foi parar na minha casa?"
+    },
+    {
+      "quem": "Arquimedes",
+      "expressao": "preocupado",
+      "retrato": "arq_preocupado",
+      "texto": "Essa é uma conta que ainda não sei fazer."
+    }
+  ],
+  "final_4": [
+    {
+      "quem": "",
+      "expressao": "placa",
+      "retrato": "placa",
+      "texto": "Fim da Missão 1 — Próxima: O Vale das Somas."
+    }
+  ]
+}

@@ -1,0 +1,683 @@
+{
+	"name": "FolhaBatalha",
+	"events": [
+		{
+			"eventType": "comment",
+			"text": "Batalha em Turnos contra Tobias (A1..A6 e D1..D6, sem Game Over)"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "FolhaComum"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-completed",
+					"objectClass": "AJAX",
+					"sid": 500000000104531,
+					"parameters": {
+						"tag": "\"desafios\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "stop",
+					"objectClass": "Audio",
+					"sid": 500000000102202,
+					"parameters": {
+						"tag": "\"BGM\""
+					}
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 500000000102339,
+					"parameters": {
+						"audio-file": "batalha_bgm",
+						"loop": "looping",
+						"volume": "-5",
+						"stereo-pan": "0",
+						"tag-optional": "\"BGM\""
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000104668,
+					"parameters": {
+						"instance-variable": "temEspada",
+						"value": "1"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000104805,
+					"parameters": {
+						"instance-variable": "vidaLia",
+						"value": "20"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000104942,
+					"parameters": {
+						"instance-variable": "vidaTobias",
+						"value": "20"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000105079,
+					"parameters": {
+						"instance-variable": "turno",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "LiaBatalha",
+					"sid": 500000000103572,
+					"parameters": {
+						"animation": "\"parada\"",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "TobiasBatalha",
+					"sid": 500000000103709,
+					"parameters": {
+						"animation": "\"parado\"",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-width",
+					"objectClass": "BarraVidaTobias",
+					"sid": 500000000103846,
+					"parameters": {
+						"width": "max(0, Jogo.vidaTobias) * 5"
+					}
+				},
+				{
+					"id": "set-width",
+					"objectClass": "BarraVidaLia",
+					"sid": 500000000103983,
+					"parameters": {
+						"width": "max(0, Jogo.vidaLia) * 5"
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "TextoVidaTobias",
+					"sid": 500000000104120,
+					"parameters": {
+						"text": "\"Tobias: \" & str(Jogo.vidaTobias) & \"/20\""
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "TextoVidaLia",
+					"sid": 500000000104257,
+					"parameters": {
+						"text": "\"Lia: \" & str(Jogo.vidaLia) & \"/20\""
+					}
+				},
+				{
+					"callFunction": "Painel",
+					"sid": 500000000104394,
+					"parameters": [
+						"(Jogo.turno % 2 = 0 ? \"A\" : \"D\") & str((int(Jogo.turno / 2) % 6) + 1)"
+					]
+				}
+			],
+			"sid": 500000000105216
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000105353,
+					"parameters": {
+						"instance-variable": "confirmou",
+						"comparison": 0,
+						"value": "1"
+					}
+				},
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 500000000105490,
+					"parameters": {
+						"first-value": "Jogo.turno % 2",
+						"comparison": 0,
+						"second-value": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000102750,
+					"parameters": {
+						"instance-variable": "confirmou",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000102887,
+					"parameters": {
+						"instance-variable": "painelAtivo",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "PainelFundo",
+					"sid": 500000000103024,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "Dado",
+					"sid": 500000000103161,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "BotaoOp",
+					"sid": 500000000103298,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "TextoConta",
+					"sid": 500000000103435,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "LiaBatalha",
+					"sid": 500000000105627,
+					"parameters": {
+						"animation": "\"ataque\"",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "TobiasBatalha",
+					"sid": 500000000105764,
+					"parameters": {
+						"animation": "\"dano\"",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "flash",
+					"objectClass": "TobiasBatalha",
+					"sid": 500000000105901,
+					"behaviorType": "Flash",
+					"parameters": {
+						"on-time": "0.06",
+						"off-time": "0.06",
+						"duration": "0.35"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000106038,
+					"parameters": {
+						"instance-variable": "vidaTobias",
+						"value": "max(0, Jogo.vidaTobias - (abs(Jogo.resultado - Jogo.alvo) = 0 ? 4 : abs(Jogo.resultado - Jogo.alvo) <= 2 ? 2 : 1))"
+					}
+				},
+				{
+					"id": "set-width",
+					"objectClass": "BarraVidaTobias",
+					"sid": 500000000106175,
+					"parameters": {
+						"width": "max(0, Jogo.vidaTobias) * 5"
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "TextoVidaTobias",
+					"sid": 500000000106312,
+					"parameters": {
+						"text": "\"Tobias: \" & str(Jogo.vidaTobias) & \"/20\""
+					}
+				},
+				{
+					"callFunction": "Fala",
+					"sid": 500000000106449,
+					"parameters": [
+						"abs(Jogo.resultado - Jogo.alvo) = 0 ? \"bat_exato\" : abs(Jogo.resultado - Jogo.alvo) <= 2 ? \"bat_quase\" : \"bat_longe\""
+					]
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 500000000102476,
+					"parameters": {
+						"audio-file": "espada",
+						"loop": "not-looping",
+						"volume": "-2",
+						"stereo-pan": "0",
+						"tag-optional": "\"SFX\""
+					}
+				}
+			],
+			"sid": 500000000106586
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000106723,
+					"parameters": {
+						"instance-variable": "confirmou",
+						"comparison": 0,
+						"value": "1"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000102750,
+					"parameters": {
+						"instance-variable": "confirmou",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000102887,
+					"parameters": {
+						"instance-variable": "painelAtivo",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "PainelFundo",
+					"sid": 500000000103024,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "Dado",
+					"sid": 500000000103161,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "BotaoOp",
+					"sid": 500000000103298,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "TextoConta",
+					"sid": 500000000103435,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "TobiasBatalha",
+					"sid": 500000000106860,
+					"parameters": {
+						"animation": "\"ataque\"",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "LiaBatalha",
+					"sid": 500000000106997,
+					"parameters": {
+						"animation": "abs(Jogo.resultado - Jogo.alvo) = 0 ? \"defesa\" : \"dano\"",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000107134,
+					"parameters": {
+						"instance-variable": "vidaTobias",
+						"value": "abs(Jogo.resultado - Jogo.alvo) = 0 ? max(1, Jogo.vidaTobias - 1) : Jogo.vidaTobias"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000107271,
+					"parameters": {
+						"instance-variable": "vidaLia",
+						"value": "max(0, Jogo.vidaLia - (abs(Jogo.resultado - Jogo.alvo) = 0 ? 0 : abs(Jogo.resultado - Jogo.alvo) <= 2 ? 3 : 6))"
+					}
+				},
+				{
+					"id": "set-width",
+					"objectClass": "BarraVidaTobias",
+					"sid": 500000000107408,
+					"parameters": {
+						"width": "max(0, Jogo.vidaTobias) * 5"
+					}
+				},
+				{
+					"id": "set-width",
+					"objectClass": "BarraVidaLia",
+					"sid": 500000000107545,
+					"parameters": {
+						"width": "max(0, Jogo.vidaLia) * 5"
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "TextoVidaTobias",
+					"sid": 500000000107682,
+					"parameters": {
+						"text": "\"Tobias: \" & str(Jogo.vidaTobias) & \"/20\""
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "TextoVidaLia",
+					"sid": 500000000107819,
+					"parameters": {
+						"text": "\"Lia: \" & str(Jogo.vidaLia) & \"/20\""
+					}
+				},
+				{
+					"callFunction": "Fala",
+					"sid": 500000000107956,
+					"parameters": [
+						"abs(Jogo.resultado - Jogo.alvo) = 0 ? \"bat_def_ok\" : abs(Jogo.resultado - Jogo.alvo) <= 2 ? \"bat_quase\" : \"bat_longe\""
+					]
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 500000000102613,
+					"parameters": {
+						"audio-file": "escudo",
+						"loop": "not-looping",
+						"volume": "-2",
+						"stereo-pan": "0",
+						"tag-optional": "\"SFX\""
+					}
+				}
+			],
+			"sid": 500000000108093
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000108230,
+					"parameters": {
+						"instance-variable": "falaFim",
+						"comparison": 0,
+						"value": "1"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000108367,
+					"parameters": {
+						"instance-variable": "vidaTobias",
+						"comparison": 3,
+						"value": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000108504,
+					"parameters": {
+						"instance-variable": "falaFim",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000108641,
+					"parameters": {
+						"instance-variable": "etapa",
+						"value": "7"
+					}
+				},
+				{
+					"id": "stop",
+					"objectClass": "Audio",
+					"sid": 500000000108778,
+					"parameters": {
+						"tag": "\"BGM\""
+					}
+				},
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 500000000108915,
+					"parameters": {
+						"layout": "Historia"
+					}
+				}
+			],
+			"sid": 500000000109052
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000109189,
+					"parameters": {
+						"instance-variable": "falaFim",
+						"comparison": 0,
+						"value": "1"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000109326,
+					"parameters": {
+						"instance-variable": "vidaLia",
+						"comparison": 3,
+						"value": "0"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000109463,
+					"parameters": {
+						"instance-variable": "fala",
+						"comparison": 1,
+						"value": "\"bat_zero\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000109600,
+					"parameters": {
+						"instance-variable": "falaFim",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000109737,
+					"parameters": {
+						"instance-variable": "vidaLia",
+						"value": "20"
+					}
+				},
+				{
+					"id": "set-width",
+					"objectClass": "BarraVidaLia",
+					"sid": 500000000109874,
+					"parameters": {
+						"width": "100"
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "TextoVidaLia",
+					"sid": 500000000110011,
+					"parameters": {
+						"text": "\"Lia: 20/20\""
+					}
+				},
+				{
+					"callFunction": "Fala",
+					"sid": 500000000110148,
+					"parameters": [
+						"\"bat_zero\""
+					]
+				}
+			],
+			"sid": 500000000110285
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000110422,
+					"parameters": {
+						"instance-variable": "falaFim",
+						"comparison": 0,
+						"value": "1"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000110559,
+					"parameters": {
+						"instance-variable": "falaFim",
+						"value": "0"
+					}
+				},
+				{
+					"id": "add-to-instvar",
+					"objectClass": "Jogo",
+					"sid": 500000000110696,
+					"parameters": {
+						"instance-variable": "turno",
+						"value": "1"
+					}
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "LiaBatalha",
+					"sid": 500000000103572,
+					"parameters": {
+						"animation": "\"parada\"",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "TobiasBatalha",
+					"sid": 500000000103709,
+					"parameters": {
+						"animation": "\"parado\"",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-width",
+					"objectClass": "BarraVidaTobias",
+					"sid": 500000000103846,
+					"parameters": {
+						"width": "max(0, Jogo.vidaTobias) * 5"
+					}
+				},
+				{
+					"id": "set-width",
+					"objectClass": "BarraVidaLia",
+					"sid": 500000000103983,
+					"parameters": {
+						"width": "max(0, Jogo.vidaLia) * 5"
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "TextoVidaTobias",
+					"sid": 500000000104120,
+					"parameters": {
+						"text": "\"Tobias: \" & str(Jogo.vidaTobias) & \"/20\""
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "TextoVidaLia",
+					"sid": 500000000104257,
+					"parameters": {
+						"text": "\"Lia: \" & str(Jogo.vidaLia) & \"/20\""
+					}
+				},
+				{
+					"callFunction": "Painel",
+					"sid": 500000000104394,
+					"parameters": [
+						"(Jogo.turno % 2 = 0 ? \"A\" : \"D\") & str((int(Jogo.turno / 2) % 6) + 1)"
+					]
+				}
+			],
+			"sid": 500000000110833
+		}
+	],
+	"sid": 500000000110970
+}

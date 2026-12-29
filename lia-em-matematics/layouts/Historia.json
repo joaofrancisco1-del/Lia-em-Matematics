@@ -1,0 +1,606 @@
+{
+	"name": "Historia",
+	"layers": [
+		{
+			"name": "Mundo",
+			"overriden": 0,
+			"subLayers": [],
+			"instances": [
+				{
+					"type": "QuadroHistoria",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "prologo",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 500,
+					"sid": 500000000051786,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 0,
+						"y": 0,
+						"width": 480,
+						"height": 270,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1.0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				}
+			],
+			"sid": 500000000053704,
+			"effectTypes": [],
+			"isInitiallyVisible": true,
+			"isInitiallyInteractive": true,
+			"isHTMLElementsLayer": false,
+			"color": [
+				1,
+				1,
+				1,
+				1
+			],
+			"backgroundColor": [
+				0.12,
+				0.09,
+				0.2,
+				1
+			],
+			"isTransparent": false,
+			"sampling": "nearest",
+			"parallaxX": 1,
+			"parallaxY": 1,
+			"scaleRate": 1,
+			"forceOwnTexture": false,
+			"renderingMode": "3d",
+			"drawOrder": "z-order",
+			"useRenderCells": false,
+			"blendMode": "normal",
+			"zElevation": 0,
+			"global": false
+		},
+		{
+			"name": "HUD",
+			"overriden": 0,
+			"subLayers": [],
+			"instances": [
+				{
+					"type": "CortinaFade",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 501,
+					"sid": 500000000051923,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 0,
+						"y": 0,
+						"width": 480,
+						"height": 270,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1.0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "CaixaFala",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 502,
+					"sid": 500000000052060,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 10,
+						"y": 188,
+						"width": 460,
+						"height": 76,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1.0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Retrato",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "lia_neutra",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 503,
+					"sid": 500000000052197,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 18,
+						"y": 194,
+						"width": 64,
+						"height": 64,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1.0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "TextoNome",
+					"properties": {
+						"text": "Lia",
+						"enable-bbcode": false,
+						"font": "monospace",
+						"size": 8,
+						"line-height": 1,
+						"bold": true,
+						"italic": false,
+						"color": [
+							0.42,
+							0.22,
+							0.1,
+							1
+						],
+						"horizontal-alignment": "left",
+						"vertical-alignment": "top",
+						"wrapping": "word",
+						"initially-visible": false,
+						"origin": "top-left"
+					},
+					"uid": 504,
+					"sid": 500000000052334,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 88,
+						"y": 192,
+						"width": 372,
+						"height": 15,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "TextoFala",
+					"properties": {
+						"text": "",
+						"enable-bbcode": false,
+						"font": "monospace",
+						"size": 7,
+						"line-height": 1,
+						"bold": false,
+						"italic": false,
+						"color": [
+							0.2,
+							0.12,
+							0.07,
+							1
+						],
+						"horizontal-alignment": "left",
+						"vertical-alignment": "top",
+						"wrapping": "word",
+						"initially-visible": false,
+						"origin": "top-left"
+					},
+					"uid": 505,
+					"sid": 500000000052471,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 88,
+						"y": 207,
+						"width": 372,
+						"height": 52,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "BotaoUI",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "config",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 506,
+					"sid": 500000000052608,
+					"tags": "",
+					"instanceVariables": {
+						"acao": "config",
+						"grupo": "topo"
+					},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 462,
+						"y": 16,
+						"width": 24,
+						"height": 24,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1.0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "PainelConfig",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 507,
+					"sid": 500000000052745,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 240,
+						"y": 135,
+						"width": 260,
+						"height": 184,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0.0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "BotaoUI",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "som",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 508,
+					"sid": 500000000052882,
+					"tags": "",
+					"instanceVariables": {
+						"acao": "som",
+						"grupo": "pausa"
+					},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 240,
+						"y": 88,
+						"width": 128,
+						"height": 24,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0.0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "BotaoUI",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "controles",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 509,
+					"sid": 500000000053019,
+					"tags": "",
+					"instanceVariables": {
+						"acao": "controles",
+						"grupo": "pausa"
+					},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 240,
+						"y": 114,
+						"width": 128,
+						"height": 24,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0.0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "BotaoUI",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "salvar",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 510,
+					"sid": 500000000053156,
+					"tags": "",
+					"instanceVariables": {
+						"acao": "salvar",
+						"grupo": "pausa"
+					},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 240,
+						"y": 140,
+						"width": 128,
+						"height": 24,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0.0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "BotaoUI",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "menu",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 511,
+					"sid": 500000000053293,
+					"tags": "",
+					"instanceVariables": {
+						"acao": "menu",
+						"grupo": "pausa"
+					},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 240,
+						"y": 166,
+						"width": 128,
+						"height": 24,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0.0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "BotaoUI",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "fechar",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 512,
+					"sid": 500000000053430,
+					"tags": "",
+					"instanceVariables": {
+						"acao": "fechar",
+						"grupo": "fechar"
+					},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 354,
+						"y": 59,
+						"width": 24,
+						"height": 24,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0.0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "TextoAviso",
+					"properties": {
+						"text": "",
+						"enable-bbcode": false,
+						"font": "monospace",
+						"size": 9,
+						"line-height": 1,
+						"bold": true,
+						"italic": false,
+						"color": [
+							0.16,
+							0.45,
+							0.2,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "top",
+						"wrapping": "word",
+						"initially-visible": true,
+						"origin": "top-left"
+					},
+					"uid": 513,
+					"sid": 500000000053567,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 130,
+						"y": 183,
+						"width": 220,
+						"height": 16,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				}
+			],
+			"sid": 500000000053841,
+			"effectTypes": [],
+			"isInitiallyVisible": true,
+			"isInitiallyInteractive": true,
+			"isHTMLElementsLayer": false,
+			"color": [
+				1,
+				1,
+				1,
+				1
+			],
+			"backgroundColor": [
+				0,
+				0,
+				0,
+				0
+			],
+			"isTransparent": true,
+			"sampling": "nearest",
+			"parallaxX": 0,
+			"parallaxY": 0,
+			"scaleRate": 1,
+			"forceOwnTexture": false,
+			"renderingMode": "3d",
+			"drawOrder": "z-order",
+			"useRenderCells": false,
+			"blendMode": "normal",
+			"zElevation": 0,
+			"global": false
+		}
+	],
+	"sid": 500000000053978,
+	"nonworld-instances": [],
+	"effectTypes": [],
+	"width": 480,
+	"height": 270,
+	"unboundedScrolling": false,
+	"vpX": 0.5,
+	"vpY": 0.5,
+	"projection": "perspective",
+	"eventSheet": "FolhaHistoria"
+}

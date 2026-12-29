@@ -1,0 +1,615 @@
+{
+	"name": "Menu",
+	"layers": [
+		{
+			"name": "Mundo",
+			"overriden": 0,
+			"subLayers": [],
+			"instances": [
+				{
+					"type": "FundoMenu",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 10,
+					"sid": 500000000033017,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 0,
+						"y": 0,
+						"width": 480,
+						"height": 270,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1.0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Jogo",
+					"properties": {
+						"initially-visible": false,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 11,
+					"sid": 500000000033154,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": -64,
+						"y": -64,
+						"width": 16,
+						"height": 16,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1.0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Borboleta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 12,
+					"sid": 500000000033291,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Bullet": {
+							"properties": {
+								"speed": 0,
+								"acceleration": 0,
+								"gravity": 0,
+								"bounce-off-solids": false,
+								"set-angle": false,
+								"step": false,
+								"enabled": false
+							}
+						},
+						"Sine": {
+							"properties": {
+								"movement": "horizontal",
+								"wave": "sine",
+								"period": 3.6,
+								"period-random": 0.9,
+								"period-offset": 0,
+								"period-offset-random": 3.6,
+								"magnitude": 28.0,
+								"magnitude-random": 7.0,
+								"enabled": true,
+								"live-preview": false
+							}
+						},
+						"Fade": {
+							"properties": {
+								"fade-in-time": 0.45,
+								"wait-time": 4.4,
+								"fade-out-time": 0.85,
+								"destroy": true,
+								"enabled": false,
+								"live-preview": false
+							}
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 118,
+						"y": 194,
+						"width": 16,
+						"height": 16,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1.0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Borboleta",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 2,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 13,
+					"sid": 500000000033428,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Bullet": {
+							"properties": {
+								"speed": 0,
+								"acceleration": 0,
+								"gravity": 0,
+								"bounce-off-solids": false,
+								"set-angle": false,
+								"step": false,
+								"enabled": false
+							}
+						},
+						"Sine": {
+							"properties": {
+								"movement": "horizontal",
+								"wave": "sine",
+								"period": 4.2,
+								"period-random": 1.05,
+								"period-offset": 0,
+								"period-offset-random": 4.2,
+								"magnitude": 24.0,
+								"magnitude-random": 6.0,
+								"enabled": true,
+								"live-preview": false
+							}
+						},
+						"Fade": {
+							"properties": {
+								"fade-in-time": 0.45,
+								"wait-time": 4.4,
+								"fade-out-time": 0.85,
+								"destroy": true,
+								"enabled": false,
+								"live-preview": false
+							}
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 374,
+						"y": 202,
+						"width": 16,
+						"height": 16,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1.0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "AmbienteBosque",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "petalas",
+						"initial-frame": 0,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 14,
+					"sid": 500000000033565,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Sine": {
+							"properties": {
+								"movement": "horizontal",
+								"wave": "sine",
+								"period": 6.0,
+								"period-random": 1.5,
+								"period-offset": 0,
+								"period-offset-random": 6.0,
+								"magnitude": 14.0,
+								"magnitude-random": 3.5,
+								"enabled": true,
+								"live-preview": false
+							}
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 240,
+						"y": 108,
+						"width": 48,
+						"height": 48,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1.0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				}
+			],
+			"sid": 500000000034661,
+			"effectTypes": [],
+			"isInitiallyVisible": true,
+			"isInitiallyInteractive": true,
+			"isHTMLElementsLayer": false,
+			"color": [
+				1,
+				1,
+				1,
+				1
+			],
+			"backgroundColor": [
+				0.21,
+				0.45,
+				0.64,
+				1
+			],
+			"isTransparent": false,
+			"sampling": "nearest",
+			"parallaxX": 1,
+			"parallaxY": 1,
+			"scaleRate": 1,
+			"forceOwnTexture": false,
+			"renderingMode": "3d",
+			"drawOrder": "z-order",
+			"useRenderCells": false,
+			"blendMode": "normal",
+			"zElevation": 0,
+			"global": false
+		},
+		{
+			"name": "HUD",
+			"overriden": 0,
+			"subLayers": [],
+			"instances": [
+				{
+					"type": "BotaoUI",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "jogar",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 15,
+					"sid": 500000000033702,
+					"tags": "",
+					"instanceVariables": {
+						"acao": "jogar",
+						"grupo": "menu"
+					},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 240,
+						"y": 110,
+						"width": 128,
+						"height": 24,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1.0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "BotaoUI",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "continuar",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 16,
+					"sid": 500000000033839,
+					"tags": "",
+					"instanceVariables": {
+						"acao": "continuar",
+						"grupo": "menu"
+					},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 240,
+						"y": 140,
+						"width": 128,
+						"height": 24,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1.0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "BotaoUI",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "controles",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 17,
+					"sid": 500000000033976,
+					"tags": "",
+					"instanceVariables": {
+						"acao": "controles",
+						"grupo": "menu"
+					},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 240,
+						"y": 170,
+						"width": 128,
+						"height": 24,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1.0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "BotaoUI",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "som",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 18,
+					"sid": 500000000034113,
+					"tags": "",
+					"instanceVariables": {
+						"acao": "som",
+						"grupo": "menu"
+					},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 240,
+						"y": 200,
+						"width": 128,
+						"height": 24,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1.0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "PainelConfig",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 1,
+						"enable-collisions": false,
+						"live-preview": false
+					},
+					"uid": 19,
+					"sid": 500000000034250,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 240,
+						"y": 135,
+						"width": 260,
+						"height": 184,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0.0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "BotaoUI",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "fechar",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 20,
+					"sid": 500000000034387,
+					"tags": "",
+					"instanceVariables": {
+						"acao": "fechar",
+						"grupo": "fechar"
+					},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 354,
+						"y": 59,
+						"width": 24,
+						"height": 24,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							0.0
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "TextoAviso",
+					"properties": {
+						"text": "",
+						"enable-bbcode": false,
+						"font": "monospace",
+						"size": 9,
+						"line-height": 1,
+						"bold": true,
+						"italic": false,
+						"color": [
+							1.0,
+							0.94,
+							0.72,
+							1
+						],
+						"horizontal-alignment": "center",
+						"vertical-alignment": "top",
+						"wrapping": "word",
+						"initially-visible": true,
+						"origin": "top-left"
+					},
+					"uid": 21,
+					"sid": 500000000034524,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 130,
+						"y": 226,
+						"width": 220,
+						"height": 16,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				}
+			],
+			"sid": 500000000034798,
+			"effectTypes": [],
+			"isInitiallyVisible": true,
+			"isInitiallyInteractive": true,
+			"isHTMLElementsLayer": false,
+			"color": [
+				1,
+				1,
+				1,
+				1
+			],
+			"backgroundColor": [
+				0,
+				0,
+				0,
+				0
+			],
+			"isTransparent": true,
+			"sampling": "nearest",
+			"parallaxX": 0,
+			"parallaxY": 0,
+			"scaleRate": 1,
+			"forceOwnTexture": false,
+			"renderingMode": "3d",
+			"drawOrder": "z-order",
+			"useRenderCells": false,
+			"blendMode": "normal",
+			"zElevation": 0,
+			"global": false
+		}
+	],
+	"sid": 500000000034935,
+	"nonworld-instances": [
+		{
+			"type": "JSONFalas",
+			"properties": {},
+			"uid": 901,
+			"sid": 500000000035072,
+			"tags": "",
+			"instanceVariables": {}
+		},
+		{
+			"type": "JSONDesafios",
+			"properties": {},
+			"uid": 902,
+			"sid": 500000000035209,
+			"tags": "",
+			"instanceVariables": {}
+		}
+	],
+	"effectTypes": [],
+	"width": 480,
+	"height": 270,
+	"unboundedScrolling": false,
+	"vpX": 0.5,
+	"vpY": 0.5,
+	"projection": "perspective",
+	"eventSheet": "FolhaComum"
+}

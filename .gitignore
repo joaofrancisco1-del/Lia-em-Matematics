@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.uistate.json
+uistate.json
+**/uistate/
+tools/cc0_music/
+.DS_Store
+Thumbs.db

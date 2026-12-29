@@ -1,0 +1,1565 @@
+{
+	"name": "FolhaBosque",
+	"events": [
+		{
+			"eventType": "comment",
+			"text": "O Bosque — 8 Direções, Shift Correr, Dash 4-eixos, Escudo, Interação [F], Portão e Santuário"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "FolhaComum"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "key-is-down",
+					"objectClass": "Keyboard",
+					"sid": 500000000075350,
+					"parameters": {
+						"key": 87
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "simulate-control",
+					"objectClass": "Lia",
+					"sid": 500000000075487,
+					"behaviorType": "8Direction",
+					"parameters": {
+						"control": "up"
+					}
+				}
+			],
+			"sid": 500000000075624
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "key-is-down",
+					"objectClass": "Keyboard",
+					"sid": 500000000075761,
+					"parameters": {
+						"key": 83
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "simulate-control",
+					"objectClass": "Lia",
+					"sid": 500000000075898,
+					"behaviorType": "8Direction",
+					"parameters": {
+						"control": "down"
+					}
+				}
+			],
+			"sid": 500000000076035
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "key-is-down",
+					"objectClass": "Keyboard",
+					"sid": 500000000076172,
+					"parameters": {
+						"key": 65
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "simulate-control",
+					"objectClass": "Lia",
+					"sid": 500000000076309,
+					"behaviorType": "8Direction",
+					"parameters": {
+						"control": "left"
+					}
+				}
+			],
+			"sid": 500000000076446
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "key-is-down",
+					"objectClass": "Keyboard",
+					"sid": 500000000076583,
+					"parameters": {
+						"key": 68
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "simulate-control",
+					"objectClass": "Lia",
+					"sid": 500000000076720,
+					"behaviorType": "8Direction",
+					"parameters": {
+						"control": "right"
+					}
+				}
+			],
+			"sid": 500000000076857
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "key-is-down",
+					"objectClass": "Keyboard",
+					"sid": 500000000076994,
+					"parameters": {
+						"key": 16
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Lia",
+					"sid": 500000000077131,
+					"parameters": {
+						"instance-variable": "correndo",
+						"value": "1"
+					}
+				}
+			],
+			"sid": 500000000077268
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "key-is-down",
+					"objectClass": "Keyboard",
+					"sid": 500000000077405,
+					"parameters": {
+						"key": 69
+					}
+				},
+				{
+					"id": "key-is-down",
+					"objectClass": "Keyboard",
+					"sid": 500000000077542,
+					"parameters": {
+						"key": 90
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Lia",
+					"sid": 500000000077679,
+					"parameters": {
+						"instance-variable": "escudo",
+						"value": "(Jogo.emFala = 0) & (Jogo.painelAtivo = 0) & (Jogo.menuAberto = 0) & (Lia.dashTimer <= 0) ? 1 : 0"
+					}
+				}
+			],
+			"sid": 500000000077816,
+			"isOrBlock": true
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-completed",
+					"objectClass": "AJAX",
+					"sid": 500000000078227,
+					"parameters": {
+						"tag": "\"desafios\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "stop",
+					"objectClass": "Audio",
+					"sid": 500000000077953,
+					"parameters": {
+						"tag": "\"BGM\""
+					}
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 500000000078090,
+					"parameters": {
+						"audio-file": "bosque_bgm",
+						"loop": "looping",
+						"volume": "-6",
+						"stereo-pan": "0",
+						"tag-optional": "\"BGM\""
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000078364,
+					"parameters": {
+						"instance-variable": "etapa",
+						"value": "max(1, Jogo.etapa)"
+					}
+				},
+				{
+					"callFunction": "Fala",
+					"sid": 500000000078501,
+					"parameters": [
+						"\"zona1\""
+					]
+				}
+			],
+			"sid": 500000000078638
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-key-pressed",
+					"objectClass": "Keyboard",
+					"sid": 500000000079049,
+					"parameters": {
+						"key": 32
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000079186,
+					"parameters": {
+						"instance-variable": "emFala",
+						"comparison": 0,
+						"value": "0"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000079323,
+					"parameters": {
+						"instance-variable": "painelAtivo",
+						"comparison": 0,
+						"value": "0"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000079460,
+					"parameters": {
+						"instance-variable": "menuAberto",
+						"comparison": 0,
+						"value": "0"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Lia",
+					"sid": 500000000079597,
+					"parameters": {
+						"instance-variable": "recargaDash",
+						"comparison": 3,
+						"value": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Lia",
+					"sid": 500000000079734,
+					"parameters": {
+						"instance-variable": "dashTimer",
+						"value": "0.17"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Lia",
+					"sid": 500000000079871,
+					"parameters": {
+						"instance-variable": "recargaDash",
+						"value": "0.72"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Lia",
+					"sid": 500000000080008,
+					"parameters": {
+						"instance-variable": "dashDX",
+						"value": "Lia.8Direction.Speed > 5 ? cos(Lia.8Direction.MovingAngle) : (Lia.dir = \"lado\" ? (LiaMapa.Width < 0 ? -1 : 1) : 0)"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Lia",
+					"sid": 500000000080145,
+					"parameters": {
+						"instance-variable": "dashDY",
+						"value": "Lia.8Direction.Speed > 5 ? sin(Lia.8Direction.MovingAngle) : (Lia.dir = \"frente\" ? 1 : Lia.dir = \"costas\" ? -1 : 0)"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Lia",
+					"sid": 500000000080282,
+					"parameters": {
+						"instance-variable": "dir",
+						"value": "abs(Lia.dashDX) >= abs(Lia.dashDY) ? \"lado\" : (Lia.dashDY > 0 ? \"frente\" : \"costas\")"
+					}
+				},
+				{
+					"id": "set-width",
+					"objectClass": "LiaMapa",
+					"sid": 500000000080419,
+					"parameters": {
+						"width": "Lia.dir <> \"lado\" ? 24 : (Lia.dashDX < -0.1 ? -24 : (Lia.dashDX > 0.1 ? 24 : LiaMapa.Width))"
+					}
+				},
+				{
+					"id": "set-y",
+					"objectClass": "SolidoVaoPonte",
+					"sid": 500000000080556,
+					"parameters": {
+						"y": "-400"
+					}
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 500000000078775,
+					"parameters": {
+						"audio-file": "dash",
+						"loop": "not-looping",
+						"volume": "-4",
+						"stereo-pan": "0",
+						"tag-optional": "\"SFX\""
+					}
+				}
+			],
+			"sid": 500000000080693
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Lia",
+					"sid": 500000000080830,
+					"parameters": {
+						"instance-variable": "dashTimer",
+						"comparison": 3,
+						"value": "0"
+					}
+				},
+				{
+					"id": "is-overlapping-another-object",
+					"objectClass": "Lia",
+					"sid": 500000000080967,
+					"parameters": {
+						"object": "AguaRiacho"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-position",
+					"objectClass": "Lia",
+					"sid": 500000000081104,
+					"parameters": {
+						"x": "1150",
+						"y": "150"
+					}
+				},
+				{
+					"id": "flash",
+					"objectClass": "Lia",
+					"sid": 500000000081241,
+					"behaviorType": "Flash",
+					"parameters": {
+						"on-time": "0.06",
+						"off-time": "0.06",
+						"duration": "0.25"
+					}
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 500000000078912,
+					"parameters": {
+						"audio-file": "quase",
+						"loop": "not-looping",
+						"volume": "-4",
+						"stereo-pan": "0",
+						"tag-optional": "\"SFX\""
+					}
+				}
+			],
+			"sid": 500000000081378
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-x-seconds",
+					"objectClass": "System",
+					"sid": 500000000081652,
+					"parameters": {
+						"interval-seconds": "2"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000081789,
+					"parameters": {
+						"instance-variable": "etapa",
+						"comparison": 2,
+						"value": "5"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000081926,
+					"parameters": {
+						"instance-variable": "menuAberto",
+						"comparison": 0,
+						"value": "0"
+					}
+				},
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 500000000082063,
+					"parameters": {
+						"first-value": "abs(Lia.X - 1720)",
+						"comparison": 2,
+						"second-value": "340"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 500000000082200,
+					"parameters": {
+						"object-to-create": "AnelPulsar",
+						"layer": "\"Mundo\"",
+						"x": "1720",
+						"y": "135",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "set-angle-of-motion",
+					"objectClass": "AnelPulsar",
+					"sid": 500000000082337,
+					"behaviorType": "Bullet",
+					"parameters": {
+						"angle": "angle(1720, 135, Lia.X, Lia.Y)"
+					}
+				},
+				{
+					"id": "set-speed",
+					"objectClass": "AnelPulsar",
+					"sid": 500000000082474,
+					"behaviorType": "Bullet",
+					"parameters": {
+						"speed": "135"
+					}
+				}
+			],
+			"sid": 500000000082611
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-overlapping-another-object",
+					"objectClass": "AnelPulsar",
+					"sid": 500000000082748,
+					"parameters": {
+						"object": "Lia"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "AnelPulsar",
+					"sid": 500000000082885,
+					"parameters": {
+						"instance-variable": "refletido",
+						"comparison": 0,
+						"value": "0"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Lia",
+					"sid": 500000000083022,
+					"parameters": {
+						"instance-variable": "escudo",
+						"comparison": 0,
+						"value": "1"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "AnelPulsar",
+					"sid": 500000000083159,
+					"parameters": {
+						"instance-variable": "refletido",
+						"value": "1"
+					}
+				},
+				{
+					"id": "set-angle-of-motion",
+					"objectClass": "AnelPulsar",
+					"sid": 500000000083296,
+					"behaviorType": "Bullet",
+					"parameters": {
+						"angle": "AnelPulsar.Bullet.AngleOfMotion + 180"
+					}
+				},
+				{
+					"id": "destroy",
+					"objectClass": "CortinaLuz",
+					"sid": 500000000083433
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000083570,
+					"parameters": {
+						"instance-variable": "etapa",
+						"value": "max(Jogo.etapa, 5)"
+					}
+				},
+				{
+					"callFunction": "Fala",
+					"sid": 500000000083707,
+					"parameters": [
+						"\"pedra_ok\""
+					]
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 500000000081515,
+					"parameters": {
+						"audio-file": "escudo",
+						"loop": "not-looping",
+						"volume": "-4",
+						"stereo-pan": "0",
+						"tag-optional": "\"SFX\""
+					}
+				}
+			],
+			"sid": 500000000083844
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-overlapping-another-object",
+					"objectClass": "AnelPulsar",
+					"sid": 500000000083981,
+					"parameters": {
+						"object": "Lia"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "AnelPulsar",
+					"sid": 500000000084118,
+					"parameters": {
+						"instance-variable": "refletido",
+						"comparison": 0,
+						"value": "0"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Lia",
+					"sid": 500000000084255,
+					"parameters": {
+						"instance-variable": "escudo",
+						"comparison": 0,
+						"value": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "destroy",
+					"objectClass": "AnelPulsar",
+					"sid": 500000000084392
+				},
+				{
+					"id": "set-x",
+					"objectClass": "Lia",
+					"sid": 500000000084529,
+					"parameters": {
+						"x": "max(1456, Lia.X - 32)"
+					}
+				},
+				{
+					"id": "flash",
+					"objectClass": "Lia",
+					"sid": 500000000084666,
+					"behaviorType": "Flash",
+					"parameters": {
+						"on-time": "0.05",
+						"off-time": "0.05",
+						"duration": "0.2"
+					}
+				}
+			],
+			"sid": 500000000084803
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 500000000088091
+				}
+			],
+			"actions": [
+				{
+					"id": "set-x",
+					"objectClass": "ZonaBosque",
+					"sid": 500000000084940,
+					"parameters": {
+						"x": "(Self.slot = 0 ? clamp(int(Lia.X / 480), 0, 6) : clamp(int(Lia.X / 480) + (Lia.X % 480 >= 240 ? 1 : -1), 0, 6)) * 480"
+					}
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "ZonaBosque",
+					"sid": 500000000085077,
+					"parameters": {
+						"frame-number": "Self.slot = 0 ? clamp(int(Lia.X / 480), 0, 6) : clamp(int(Lia.X / 480) + (Lia.X % 480 >= 240 ? 1 : -1), 0, 6)"
+					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "Lia",
+					"sid": 500000000085214,
+					"parameters": {
+						"x": "(Jogo.menuAberto = 0) & (Lia.dashTimer > 0) ? clamp(Lia.X + Lia.dashDX * 560 * dt, 12, Jogo.etapa < 2 ? 446 : Jogo.etapa < 5 ? 1842 : Jogo.runaAtual < 4 ? 2304 : 3174) : Lia.X",
+						"y": "(Jogo.menuAberto = 0) & (Lia.dashTimer > 0) ? clamp(Lia.Y + Lia.dashDY * 560 * dt, 92, 210) : Lia.Y"
+					}
+				},
+				{
+					"id": "set-max-speed",
+					"objectClass": "Lia",
+					"sid": 500000000085351,
+					"behaviorType": "8Direction",
+					"parameters": {
+						"max-speed": "(Jogo.emFala = 0) & (Jogo.painelAtivo = 0) & (Jogo.menuAberto = 0) & (Lia.escudo = 0) & (Lia.dashTimer <= 0) ? (Lia.correndo = 1 ? 130 : 80) : 0"
+					}
+				},
+				{
+					"id": "set-vector-x",
+					"objectClass": "Lia",
+					"sid": 500000000085488,
+					"behaviorType": "8Direction",
+					"parameters": {
+						"vector-x": "(Jogo.emFala = 0) & (Jogo.painelAtivo = 0) & (Jogo.menuAberto = 0) & (Lia.escudo = 0) & (Lia.dashTimer <= 0) ? Lia.8Direction.VectorX : 0"
+					}
+				},
+				{
+					"id": "set-vector-y",
+					"objectClass": "Lia",
+					"sid": 500000000085625,
+					"behaviorType": "8Direction",
+					"parameters": {
+						"vector-y": "(Jogo.emFala = 0) & (Jogo.painelAtivo = 0) & (Jogo.menuAberto = 0) & (Lia.escudo = 0) & (Lia.dashTimer <= 0) ? Lia.8Direction.VectorY : 0"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Lia",
+					"sid": 500000000085762,
+					"parameters": {
+						"instance-variable": "dir",
+						"value": "(Lia.dashTimer <= 0) & (Lia.8Direction.Speed > 4) ? (abs(Lia.8Direction.VectorX) >= abs(Lia.8Direction.VectorY) ? \"lado\" : (Lia.8Direction.VectorY > 0 ? \"frente\" : \"costas\")) : Lia.dir"
+					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "LiaMapa",
+					"sid": 500000000085899,
+					"parameters": {
+						"x": "Lia.X",
+						"y": "Lia.Y"
+					}
+				},
+				{
+					"id": "set-width",
+					"objectClass": "LiaMapa",
+					"sid": 500000000086036,
+					"parameters": {
+						"width": "Lia.dir <> \"lado\" ? 24 : (Lia.8Direction.VectorX < -1 ? -24 : (Lia.8Direction.VectorX > 1 ? 24 : LiaMapa.Width))"
+					}
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "LiaMapa",
+					"sid": 500000000086173,
+					"parameters": {
+						"animation": "(Lia.dashTimer > 0 ? \"dash_\" : Lia.escudo = 1 ? \"escudo_\" : Lia.8Direction.Speed > 4 ? (Lia.correndo = 1 ? \"correr_\" : \"andar_\") : \"parada_\") & Lia.dir & (Jogo.temEspada = 1 ? \"_esp\" : \"\")",
+						"from": "current-frame"
+					}
+				},
+				{
+					"id": "set-y",
+					"objectClass": "SolidoVaoPonte",
+					"sid": 500000000086310,
+					"parameters": {
+						"y": "Lia.dashTimer > 0 ? -400 : 84"
+					}
+				},
+				{
+					"id": "set-position",
+					"objectClass": "EfeitoMagia",
+					"sid": 500000000086447,
+					"parameters": {
+						"x": "Lia.X",
+						"y": "Lia.Y - 14"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "EfeitoMagia",
+					"sid": 500000000086584,
+					"parameters": {
+						"opacity": "Lia.escudo * 100"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "EfeitoMagia",
+					"sid": 500000000086721,
+					"parameters": {
+						"visibility": "visible"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "PromptInteragir",
+					"sid": 500000000086858,
+					"parameters": {
+						"opacity": "0"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "AmbienteBosque",
+					"sid": 500000000086995,
+					"parameters": {
+						"opacity": "abs(Self.X - Lia.X) < 320 ? 100 : 0"
+					}
+				},
+				{
+					"id": "set-animation-speed",
+					"objectClass": "AmbienteBosque",
+					"sid": 500000000087132,
+					"parameters": {
+						"speed": "abs(Self.X - Lia.X) < 320 ? 4 : 0"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "FolhaVento",
+					"sid": 500000000087269,
+					"parameters": {
+						"opacity": "abs(Self.X - Lia.X) < 320 ? 100 : 0"
+					}
+				},
+				{
+					"id": "set-animation-speed",
+					"objectClass": "FolhaVento",
+					"sid": 500000000087406,
+					"parameters": {
+						"speed": "(abs(Self.X - Lia.X) < 320) & (BrisaVento.Count > 0) & (abs(Self.X - BrisaVento.X) < 125) ? 7 : (Self.AnimationFrame = 0 ? 0 : 5)"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Lia",
+					"sid": 500000000087543,
+					"parameters": {
+						"instance-variable": "dashTimer",
+						"value": "Jogo.menuAberto = 0 ? max(0, Lia.dashTimer - dt) : Lia.dashTimer"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Lia",
+					"sid": 500000000087680,
+					"parameters": {
+						"instance-variable": "recargaDash",
+						"value": "Jogo.menuAberto = 0 ? max(0, Lia.recargaDash - dt) : Lia.recargaDash"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Lia",
+					"sid": 500000000087817,
+					"parameters": {
+						"instance-variable": "correndo",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Lia",
+					"sid": 500000000087954,
+					"parameters": {
+						"instance-variable": "escudo",
+						"value": "0"
+					}
+				}
+			],
+			"sid": 500000000088228
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-overlapping-another-object",
+					"objectClass": "Lia",
+					"sid": 500000000089187,
+					"parameters": {
+						"object": "Gatilho"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000089324,
+					"parameters": {
+						"instance-variable": "emFala",
+						"comparison": 0,
+						"value": "0"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000089461,
+					"parameters": {
+						"instance-variable": "painelAtivo",
+						"comparison": 0,
+						"value": "0"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000089598,
+					"parameters": {
+						"instance-variable": "menuAberto",
+						"comparison": 0,
+						"value": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-position",
+					"objectClass": "PromptInteragir",
+					"sid": 500000000089735,
+					"parameters": {
+						"x": "Gatilho.X",
+						"y": "Gatilho.Y - 30"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "PromptInteragir",
+					"sid": 500000000089872,
+					"parameters": {
+						"opacity": "Gatilho.auto = 0 ? 100 : 0"
+					}
+				}
+			],
+			"sid": 500000000090968,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Gatilho",
+							"sid": 500000000090009,
+							"parameters": {
+								"instance-variable": "auto",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Gatilho",
+							"sid": 500000000090146,
+							"parameters": {
+								"instance-variable": "ativo",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Gatilho",
+							"sid": 500000000088365,
+							"parameters": {
+								"instance-variable": "ativo",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Jogo",
+							"sid": 500000000088502,
+							"parameters": {
+								"instance-variable": "temEspada",
+								"value": "Gatilho.id = \"santuario\" ? 1 : Jogo.temEspada"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Jogo",
+							"sid": 500000000088639,
+							"parameters": {
+								"instance-variable": "etapa",
+								"value": "Gatilho.id = \"santuario\" ? 6 : Jogo.etapa"
+							}
+						},
+						{
+							"id": "set-y",
+							"objectClass": "EspadaItem",
+							"sid": 500000000088776,
+							"parameters": {
+								"y": "Gatilho.id = \"santuario\" ? -400 : EspadaItem.Y"
+							}
+						},
+						{
+							"id": "set-opacity",
+							"objectClass": "CenaEspada",
+							"sid": 500000000088913,
+							"parameters": {
+								"opacity": "Gatilho.id = \"santuario\" ? 100 : CenaEspada.Opacity"
+							}
+						},
+						{
+							"callFunction": "Fala",
+							"sid": 500000000089050,
+							"parameters": [
+								"Gatilho.id = \"santuario\" ? \"espada\" : Gatilho.id = \"tobias\" ? \"tobias_intro\" : Gatilho.id"
+							]
+						}
+					],
+					"sid": 500000000090283
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Gatilho",
+							"sid": 500000000090420,
+							"parameters": {
+								"instance-variable": "auto",
+								"comparison": 0,
+								"value": "0"
+							}
+						},
+						{
+							"id": "key-is-down",
+							"objectClass": "Keyboard",
+							"sid": 500000000090557,
+							"parameters": {
+								"key": 70
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "Fala",
+							"sid": 500000000090694,
+							"parameters": [
+								"Gatilho.id = \"altar\" ? \"portao_intro\" : Gatilho.id"
+							]
+						}
+					],
+					"sid": 500000000090831
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000091516,
+					"parameters": {
+						"instance-variable": "confirmou",
+						"comparison": 0,
+						"value": "1"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000091653,
+					"parameters": {
+						"instance-variable": "resultado",
+						"comparison": 0,
+						"value": "Jogo.alvo"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000091790,
+					"parameters": {
+						"instance-variable": "runaAtual",
+						"comparison": 2,
+						"value": "3"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000091927,
+					"parameters": {
+						"instance-variable": "confirmou",
+						"value": "0"
+					}
+				},
+				{
+					"id": "add-to-instvar",
+					"objectClass": "Jogo",
+					"sid": 500000000092064,
+					"parameters": {
+						"instance-variable": "runaAtual",
+						"value": "1"
+					}
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "RunaPortao",
+					"sid": 500000000092201,
+					"parameters": {
+						"frame-number": "Self.idx < Jogo.runaAtual ? 1 : 0"
+					}
+				},
+				{
+					"callFunction": "Painel",
+					"sid": 500000000092338,
+					"parameters": [
+						"\"R\" & str(Jogo.runaAtual + 1)"
+					]
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 500000000091105,
+					"parameters": {
+						"audio-file": "acerto",
+						"loop": "not-looping",
+						"volume": "-3",
+						"stereo-pan": "0",
+						"tag-optional": "\"SFX\""
+					}
+				}
+			],
+			"sid": 500000000092475
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000092612,
+					"parameters": {
+						"instance-variable": "confirmou",
+						"comparison": 0,
+						"value": "1"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000092749,
+					"parameters": {
+						"instance-variable": "resultado",
+						"comparison": 0,
+						"value": "Jogo.alvo"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000092886,
+					"parameters": {
+						"instance-variable": "runaAtual",
+						"comparison": 5,
+						"value": "3"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000093023,
+					"parameters": {
+						"instance-variable": "confirmou",
+						"value": "0"
+					}
+				},
+				{
+					"id": "add-to-instvar",
+					"objectClass": "Jogo",
+					"sid": 500000000093160,
+					"parameters": {
+						"instance-variable": "runaAtual",
+						"value": "1"
+					}
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "RunaPortao",
+					"sid": 500000000093297,
+					"parameters": {
+						"frame-number": "Self.idx < Jogo.runaAtual ? 1 : 0"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000093434,
+					"parameters": {
+						"instance-variable": "painelAtivo",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "PainelFundo",
+					"sid": 500000000093571,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "Dado",
+					"sid": 500000000093708,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "BotaoOp",
+					"sid": 500000000093845,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "TextoConta",
+					"sid": 500000000093982,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "TextoAlvo",
+					"sid": 500000000094119,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-collisions-enabled",
+					"objectClass": "Portao",
+					"sid": 500000000094256,
+					"parameters": {
+						"collisions": "disabled"
+					}
+				},
+				{
+					"id": "tween-one-property",
+					"objectClass": "Portao",
+					"sid": 500000000094393,
+					"behaviorType": "Tween",
+					"parameters": {
+						"tags": "\"afundar\"",
+						"property": "y",
+						"end-value": "340",
+						"time": "0.9",
+						"ease": "easeinquad",
+						"destroy-on-complete": "no",
+						"loop": "no",
+						"ping-pong": "no",
+						"repeat-count": "1"
+					}
+				},
+				{
+					"callFunction": "Fala",
+					"sid": 500000000094530,
+					"parameters": [
+						"\"portao_fim\""
+					]
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 500000000091242,
+					"parameters": {
+						"audio-file": "portao",
+						"loop": "not-looping",
+						"volume": "-2",
+						"stereo-pan": "0",
+						"tag-optional": "\"SFX\""
+					}
+				}
+			],
+			"sid": 500000000094667
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000094804,
+					"parameters": {
+						"instance-variable": "confirmou",
+						"comparison": 0,
+						"value": "1"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000094941,
+					"parameters": {
+						"instance-variable": "confirmou",
+						"value": "0"
+					}
+				},
+				{
+					"callFunction": "Fala",
+					"sid": 500000000095078,
+					"parameters": [
+						"\"portao_erro\""
+					]
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 500000000091379,
+					"parameters": {
+						"audio-file": "quase",
+						"loop": "not-looping",
+						"volume": "-3",
+						"stereo-pan": "0",
+						"tag-optional": "\"SFX\""
+					}
+				}
+			],
+			"sid": 500000000095215
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000096996,
+					"parameters": {
+						"instance-variable": "falaFim",
+						"comparison": 0,
+						"value": "1"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000095352,
+					"parameters": {
+						"instance-variable": "falaFim",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000095489,
+					"parameters": {
+						"instance-variable": "etapa",
+						"value": "Jogo.fala = \"zona1\" ? max(Jogo.etapa, 2) : Jogo.etapa"
+					}
+				},
+				{
+					"id": "set-y",
+					"objectClass": "BloqueioZona1",
+					"sid": 500000000095626,
+					"parameters": {
+						"y": "Jogo.fala = \"zona1\" ? -400 : BloqueioZona1.Y"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "CenaEspada",
+					"sid": 500000000095763,
+					"parameters": {
+						"opacity": "0"
+					}
+				}
+			],
+			"sid": 500000000097133,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Jogo",
+							"sid": 500000000095900,
+							"parameters": {
+								"instance-variable": "fala",
+								"comparison": 0,
+								"value": "\"portao_intro\""
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Jogo",
+							"sid": 500000000096037,
+							"parameters": {
+								"instance-variable": "runaAtual",
+								"comparison": 2,
+								"value": "4"
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "Painel",
+							"sid": 500000000096174,
+							"parameters": [
+								"\"R\" & str(Jogo.runaAtual + 1)"
+							]
+						}
+					],
+					"sid": 500000000096311
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Jogo",
+							"sid": 500000000096448,
+							"parameters": {
+								"instance-variable": "fala",
+								"comparison": 0,
+								"value": "\"tobias_intro\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "stop",
+							"objectClass": "Audio",
+							"sid": 500000000096585,
+							"parameters": {
+								"tag": "\"BGM\""
+							}
+						},
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 500000000096722,
+							"parameters": {
+								"layout": "Batalha"
+							}
+						}
+					],
+					"sid": 500000000096859
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-x-seconds",
+					"objectClass": "System",
+					"sid": 500000000097270,
+					"parameters": {
+						"interval-seconds": "random(5.5, 9.5)"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000097407,
+					"parameters": {
+						"instance-variable": "menuAberto",
+						"comparison": 0,
+						"value": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 500000000097544,
+					"parameters": {
+						"object-to-create": "BrisaVento",
+						"layer": "\"Mundo\"",
+						"x": "clamp(Lia.X - 245, 8, 3080)",
+						"y": "random(96, 194)",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "set-speed",
+					"objectClass": "BrisaVento",
+					"sid": 500000000097681,
+					"behaviorType": "Bullet",
+					"parameters": {
+						"speed": "random(115, 145)"
+					}
+				},
+				{
+					"id": "set-angle-of-motion",
+					"objectClass": "BrisaVento",
+					"sid": 500000000097818,
+					"behaviorType": "Bullet",
+					"parameters": {
+						"angle": "random(-6, 6)"
+					}
+				},
+				{
+					"id": "start-fade",
+					"objectClass": "BrisaVento",
+					"sid": 500000000097955,
+					"behaviorType": "Fade"
+				}
+			],
+			"sid": 500000000098092
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-x-seconds",
+					"objectClass": "System",
+					"sid": 500000000098229,
+					"parameters": {
+						"interval-seconds": "random(4.5, 8.5)"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000098366,
+					"parameters": {
+						"instance-variable": "menuAberto",
+						"comparison": 0,
+						"value": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 500000000098503,
+					"parameters": {
+						"object-to-create": "Borboleta",
+						"layer": "\"Mundo\"",
+						"x": "clamp(Lia.X + random(-170, 170), 40, 3260)",
+						"y": "62",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "set-enabled",
+					"objectClass": "Borboleta",
+					"sid": 500000000098640,
+					"behaviorType": "Bullet",
+					"parameters": {
+						"state": "enabled"
+					}
+				},
+				{
+					"id": "set-speed",
+					"objectClass": "Borboleta",
+					"sid": 500000000098777,
+					"behaviorType": "Bullet",
+					"parameters": {
+						"speed": "random(30, 48)"
+					}
+				},
+				{
+					"id": "set-angle-of-motion",
+					"objectClass": "Borboleta",
+					"sid": 500000000098914,
+					"behaviorType": "Bullet",
+					"parameters": {
+						"angle": "random(1) < 0.5 ? random(28, 62) : random(118, 152)"
+					}
+				},
+				{
+					"id": "start-fade",
+					"objectClass": "Borboleta",
+					"sid": 500000000099051,
+					"behaviorType": "Fade"
+				}
+			],
+			"sid": 500000000099188
+		}
+	],
+	"sid": 500000000099325
+}

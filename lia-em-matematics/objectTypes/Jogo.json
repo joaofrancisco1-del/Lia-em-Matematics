@@ -1,0 +1,217 @@
+{
+	"name": "Jogo",
+	"plugin-id": "Sprite",
+	"sid": 500000000004658,
+	"isGlobal": true,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "etapa",
+			"type": "number",
+			"initialValue": 0,
+			"desc": "",
+			"show": true,
+			"sid": 500000000001507
+		},
+		{
+			"name": "vidaLia",
+			"type": "number",
+			"initialValue": 20,
+			"desc": "",
+			"show": true,
+			"sid": 500000000001644
+		},
+		{
+			"name": "vidaTobias",
+			"type": "number",
+			"initialValue": 20,
+			"desc": "",
+			"show": true,
+			"sid": 500000000001781
+		},
+		{
+			"name": "turno",
+			"type": "number",
+			"initialValue": 0,
+			"desc": "",
+			"show": true,
+			"sid": 500000000001918
+		},
+		{
+			"name": "fala",
+			"type": "string",
+			"initialValue": "",
+			"desc": "",
+			"show": true,
+			"sid": 500000000002055
+		},
+		{
+			"name": "indiceFala",
+			"type": "number",
+			"initialValue": 0,
+			"desc": "",
+			"show": true,
+			"sid": 500000000002192
+		},
+		{
+			"name": "emFala",
+			"type": "number",
+			"initialValue": 0,
+			"desc": "",
+			"show": true,
+			"sid": 500000000002329
+		},
+		{
+			"name": "temEspada",
+			"type": "number",
+			"initialValue": 0,
+			"desc": "",
+			"show": true,
+			"sid": 500000000002466
+		},
+		{
+			"name": "painelAtivo",
+			"type": "number",
+			"initialValue": 0,
+			"desc": "",
+			"show": true,
+			"sid": 500000000002603
+		},
+		{
+			"name": "dadoA",
+			"type": "number",
+			"initialValue": 3,
+			"desc": "",
+			"show": true,
+			"sid": 500000000002740
+		},
+		{
+			"name": "dadoB",
+			"type": "number",
+			"initialValue": 5,
+			"desc": "",
+			"show": true,
+			"sid": 500000000002877
+		},
+		{
+			"name": "alvo",
+			"type": "number",
+			"initialValue": 8,
+			"desc": "",
+			"show": true,
+			"sid": 500000000003014
+		},
+		{
+			"name": "op",
+			"type": "string",
+			"initialValue": "",
+			"desc": "",
+			"show": true,
+			"sid": 500000000003151
+		},
+		{
+			"name": "ajuste",
+			"type": "number",
+			"initialValue": 0,
+			"desc": "",
+			"show": true,
+			"sid": 500000000003288
+		},
+		{
+			"name": "resultado",
+			"type": "number",
+			"initialValue": 0,
+			"desc": "",
+			"show": true,
+			"sid": 500000000003425
+		},
+		{
+			"name": "runaAtual",
+			"type": "number",
+			"initialValue": 0,
+			"desc": "",
+			"show": true,
+			"sid": 500000000003562
+		},
+		{
+			"name": "dadosProntos",
+			"type": "number",
+			"initialValue": 0,
+			"desc": "",
+			"show": true,
+			"sid": 500000000003699
+		},
+		{
+			"name": "chaveDesafio",
+			"type": "string",
+			"initialValue": "R1",
+			"desc": "",
+			"show": true,
+			"sid": 500000000003836
+		},
+		{
+			"name": "falaFim",
+			"type": "number",
+			"initialValue": 0,
+			"desc": "",
+			"show": true,
+			"sid": 500000000003973
+		},
+		{
+			"name": "confirmou",
+			"type": "number",
+			"initialValue": 0,
+			"desc": "",
+			"show": true,
+			"sid": 500000000004110
+		},
+		{
+			"name": "menuAberto",
+			"type": "number",
+			"initialValue": 0,
+			"desc": "",
+			"show": true,
+			"sid": 500000000004247
+		},
+		{
+			"name": "mudo",
+			"type": "number",
+			"initialValue": 0,
+			"desc": "",
+			"show": true,
+			"sid": 500000000004384
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 16,
+						"height": 16,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1001,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 500000000004521,
+				"name": "Default",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 10
+			}
+		],
+		"subfolders": []
+	}
+}

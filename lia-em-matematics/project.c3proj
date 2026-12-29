@@ -1,0 +1,471 @@
+{
+	"projectFormatVersion": 1,
+	"savedWithRelease": 47604,
+	"name": "Lia em Matematics - Missao 1",
+	"runtime": "c3",
+	"useWorker": "auto",
+	"bundleAddons": false,
+	"usedAddons": [
+		{
+			"type": "plugin",
+			"id": "Sprite",
+			"name": "Sprite",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Text",
+			"name": "Text",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Keyboard",
+			"name": "Keyboard",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Mouse",
+			"name": "Mouse",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "EightDir",
+			"name": "8 Direction",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "solid",
+			"name": "Solid",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "scrollto",
+			"name": "Scroll To",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "bound",
+			"name": "Bound to layout",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Flash",
+			"name": "Flash",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Timer",
+			"name": "Timer",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "AJAX",
+			"name": "AJAX",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Json",
+			"name": "JSON",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Bullet",
+			"name": "Bullet",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Sin",
+			"name": "Sine",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Fade",
+			"name": "Fade",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Tween",
+			"name": "Tween",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Audio",
+			"name": "Audio",
+			"author": "Scirra",
+			"bundled": false
+		}
+	],
+	"uniqueId": "liamatem001",
+	"objectTypes": {
+		"items": [
+			"Keyboard",
+			"Mouse",
+			"AJAX",
+			"JSONFalas",
+			"JSONDesafios",
+			"Audio",
+			"Jogo",
+			"ZonaBosque",
+			"SolidoBosque",
+			"Lia",
+			"LiaMapa",
+			"Arquimedes",
+			"BloqueioZona1",
+			"SolidoVaoPonte",
+			"AguaRiacho",
+			"Gatilho",
+			"PromptInteragir",
+			"AmbienteBosque",
+			"FolhaVento",
+			"BrisaVento",
+			"Borboleta",
+			"Obelisco",
+			"AnelPulsar",
+			"CortinaLuz",
+			"EfeitoMagia",
+			"CaixaFala",
+			"Retrato",
+			"TextoNome",
+			"TextoFala",
+			"Portao",
+			"RunaPortao",
+			"AltarDados",
+			"PainelFundo",
+			"Dado",
+			"BotaoOp",
+			"TextoAlvo",
+			"TextoConta",
+			"EspadaItem",
+			"CenaEspada",
+			"TobiasMapa",
+			"FundoBatalha",
+			"LiaBatalha",
+			"TobiasBatalha",
+			"BarraVidaFundo",
+			"BarraVidaLia",
+			"BarraVidaTobias",
+			"EmblemaAlvo",
+			"TextoVidaTobias",
+			"TextoVidaLia",
+			"QuadroHistoria",
+			"CortinaFade",
+			"FundoMenu",
+			"BotaoUI",
+			"PainelConfig",
+			"TextoAviso"
+		],
+		"subfolders": []
+	},
+	"functionsName": "Functions",
+	"autosaveData": null,
+	"containers": [],
+	"families": {
+		"items": [],
+		"subfolders": []
+	},
+	"layouts": {
+		"items": [
+			"Menu",
+			"Historia",
+			"Bosque",
+			"Batalha"
+		],
+		"subfolders": []
+	},
+	"eventSheets": {
+		"items": [
+			"FolhaHistoria",
+			"FolhaComum",
+			"FolhaBosque",
+			"FolhaBatalha"
+		],
+		"subfolders": []
+	},
+	"rootFileFolders": {
+		"script": {
+			"items": [],
+			"subfolders": []
+		},
+		"sound": {
+			"items": [
+				{
+					"name": "passo.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 500000000111381,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "dash.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 500000000111518,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "escudo.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 500000000111655,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "dado.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 500000000111792,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "acerto.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 500000000111929,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "quase.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 500000000112066,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "portao.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 500000000112203,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "espada.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 500000000112340,
+					"file-info": {
+						"purpose": "none"
+					}
+				}
+			],
+			"subfolders": []
+		},
+		"music": {
+			"items": [
+				{
+					"name": "menu_bgm.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 500000000112477,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "bosque_bgm.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 500000000112614,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "batalha_bgm.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 500000000112751,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "santuario_sinos.webm",
+					"type": "audio/webm; codecs=opus",
+					"sid": 500000000112888,
+					"file-info": {
+						"purpose": "none"
+					}
+				}
+			],
+			"subfolders": []
+		},
+		"video": {
+			"items": [],
+			"subfolders": []
+		},
+		"font": {
+			"items": [],
+			"subfolders": []
+		},
+		"icon": {
+			"items": [
+				{
+					"name": "icon-16.png",
+					"type": "image/png",
+					"sid": 500000000113025,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "icon-32.png",
+					"type": "image/png",
+					"sid": 500000000113162,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "icon-128.png",
+					"type": "image/png",
+					"sid": 500000000113299,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "icon-256.png",
+					"type": "image/png",
+					"sid": 500000000113436,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "loading-logo.png",
+					"type": "image/png",
+					"sid": 500000000113573,
+					"icon-info": {
+						"purpose": "loading-logo"
+					}
+				}
+			],
+			"subfolders": []
+		},
+		"general": {
+			"items": [
+				{
+					"name": "falas.json",
+					"type": "application/json",
+					"sid": 500000000111107,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "desafios.json",
+					"type": "application/json",
+					"sid": 500000000111244,
+					"file-info": {
+						"purpose": "none"
+					}
+				}
+			],
+			"subfolders": []
+		}
+	},
+	"timelines": {
+		"items": [],
+		"subfolders": []
+	},
+	"flowcharts": {
+		"items": [],
+		"subfolders": []
+	},
+	"models3d": {
+		"items": [],
+		"subfolders": []
+	},
+	"properties": {
+		"description": "Lia em Matematics — Missão 1: A Espada Unitária",
+		"version": "1.0.0.0",
+		"autoIncrementVersion": false,
+		"author": "Lia em Matematics",
+		"authorEmail": "",
+		"authorWebsite": "",
+		"appId": "com.matematics.lia.missao1",
+		"pixelRounding": true,
+		"zAxisScale": "normalized",
+		"fov": 0.7853981633974483,
+		"useLoaderLayout": false,
+		"fullscreenMode": "letterbox-integer-scale",
+		"fullscreenQuality": "low",
+		"viewportFit": "auto",
+		"backgroundColor": [
+			0.1,
+			0.08,
+			0.14,
+			1
+		],
+		"splashColor": [
+			0.1,
+			0.08,
+			0.14,
+			1
+		],
+		"useThemeColor": false,
+		"themeColor": [
+			0.43,
+			0.9,
+			0.87,
+			1
+		],
+		"orientations": "landscape",
+		"webgpu": "auto",
+		"multitexturing": "auto",
+		"gpuPreference": "high-performance",
+		"framerateMode": "vsync",
+		"fixedFramerate": 60,
+		"sampling": "nearest",
+		"downscaling": "medium",
+		"renderingMode": "auto",
+		"anisotropicFiltering": "auto",
+		"zNear": 1,
+		"zFar": 10000,
+		"maxSpriteSheetSize": 2048,
+		"loaderStyle": "splash",
+		"preloadSounds": true,
+		"uidAllocationMode": "increment",
+		"cordovaiOSScheme": "app",
+		"cordovaAndroidScheme": "https",
+		"exportFileStructure": "folders",
+		"scriptsType": "module"
+	},
+	"viewportWidth": 480,
+	"viewportHeight": 270,
+	"firstLayout": "Menu"
+}

@@ -1,0 +1,1051 @@
+{
+	"name": "FolhaComum",
+	"events": [
+		{
+			"eventType": "comment",
+			"text": "Dados JSON, Menu Inicial, Pausa/Som/Controles/Save, Falas e Painel Compartilhado"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 500000000059869
+				}
+			],
+			"actions": [
+				{
+					"id": "request-project-file",
+					"objectClass": "AJAX",
+					"sid": 500000000060006,
+					"parameters": {
+						"tag": "\"falas\"",
+						"file": "falas.json"
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "TextoAviso",
+					"sid": 500000000060143,
+					"parameters": {
+						"text": "\"\""
+					}
+				}
+			],
+			"sid": 500000000060691,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 500000000060280,
+							"parameters": {
+								"first-value": "Jogo.Count",
+								"comparison": 0,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 500000000060417,
+							"parameters": {
+								"object-to-create": "Jogo",
+								"layer": "\"HUD\"",
+								"x": "-64",
+								"y": "-64",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 500000000060554
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-completed",
+					"objectClass": "AJAX",
+					"sid": 500000000060828,
+					"parameters": {
+						"tag": "\"falas\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "parse",
+					"objectClass": "JSONFalas",
+					"sid": 500000000060965,
+					"parameters": {
+						"data": "AJAX.LastData"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000061102,
+					"parameters": {
+						"instance-variable": "dadosProntos",
+						"value": "1"
+					}
+				},
+				{
+					"id": "request-project-file",
+					"objectClass": "AJAX",
+					"sid": 500000000061239,
+					"parameters": {
+						"tag": "\"desafios\"",
+						"file": "desafios.json"
+					}
+				}
+			],
+			"sid": 500000000061376
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-completed",
+					"objectClass": "AJAX",
+					"sid": 500000000061787,
+					"parameters": {
+						"tag": "\"desafios\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "parse",
+					"objectClass": "JSONDesafios",
+					"sid": 500000000061924,
+					"parameters": {
+						"data": "AJAX.LastData"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000062061,
+					"parameters": {
+						"instance-variable": "menuAberto",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-master-volume",
+					"objectClass": "Audio",
+					"sid": 500000000059184,
+					"parameters": {
+						"db": "Jogo.mudo * -100"
+					}
+				}
+			],
+			"sid": 500000000062198,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 500000000061513,
+							"parameters": {
+								"first-value": "LayoutName",
+								"comparison": 0,
+								"second-value": "\"Menu\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "stop",
+							"objectClass": "Audio",
+							"sid": 500000000059321,
+							"parameters": {
+								"tag": "\"BGM\""
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 500000000059458,
+							"parameters": {
+								"audio-file": "menu_bgm",
+								"loop": "looping",
+								"volume": "-5",
+								"stereo-pan": "0",
+								"tag-optional": "\"BGM\""
+							}
+						}
+					],
+					"sid": 500000000061650
+				}
+			]
+		},
+		{
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000062335,
+					"parameters": {
+						"instance-variable": "fala",
+						"value": "chave <> \"\" ? chave : Jogo.fala"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000062472,
+					"parameters": {
+						"instance-variable": "indiceFala",
+						"value": "chave <> \"\" ? 0 : Jogo.indiceFala + 1"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000062609,
+					"parameters": {
+						"instance-variable": "emFala",
+						"value": "1"
+					}
+				}
+			],
+			"sid": 500000000065075,
+			"functionName": "Fala",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "chave",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"sid": 500000000065212
+				}
+			],
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 500000000062746,
+							"parameters": {
+								"first-value": "Jogo.indiceFala",
+								"comparison": 2,
+								"second-value": "JSONFalas.ArraySize(Jogo.fala)"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-visible",
+							"objectClass": "CaixaFala",
+							"sid": 500000000062883,
+							"parameters": {
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "Retrato",
+							"sid": 500000000063020,
+							"parameters": {
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "TextoNome",
+							"sid": 500000000063157,
+							"parameters": {
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "TextoFala",
+							"sid": 500000000063294,
+							"parameters": {
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "Retrato",
+							"sid": 500000000063431,
+							"parameters": {
+								"animation": "JSONFalas.Get(Jogo.fala & \".\" & Jogo.indiceFala & \".retrato\")",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "TextoNome",
+							"sid": 500000000063568,
+							"parameters": {
+								"text": "JSONFalas.Get(Jogo.fala & \".\" & Jogo.indiceFala & \".quem\")"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "TextoFala",
+							"sid": 500000000063705,
+							"parameters": {
+								"text": "replace(replace(JSONFalas.Get(Jogo.fala & \".\" & Jogo.indiceFala & \".texto\"), \"[resultado]\", str(Jogo.resultado)), \"[alvo]\", str(Jogo.alvo))"
+							}
+						}
+					],
+					"sid": 500000000063842
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 500000000063979
+						}
+					],
+					"actions": [
+						{
+							"id": "set-visible",
+							"objectClass": "CaixaFala",
+							"sid": 500000000064116,
+							"parameters": {
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "Retrato",
+							"sid": 500000000064253,
+							"parameters": {
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "TextoNome",
+							"sid": 500000000064390,
+							"parameters": {
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "TextoFala",
+							"sid": 500000000064527,
+							"parameters": {
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Jogo",
+							"sid": 500000000064664,
+							"parameters": {
+								"instance-variable": "emFala",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Jogo",
+							"sid": 500000000064801,
+							"parameters": {
+								"instance-variable": "falaFim",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 500000000064938
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-key-pressed",
+					"objectClass": "Keyboard",
+					"sid": 500000000065349,
+					"parameters": {
+						"key": 13
+					}
+				},
+				{
+					"id": "on-object-clicked",
+					"objectClass": "Mouse",
+					"sid": 500000000065486,
+					"parameters": {
+						"mouse-button": "left",
+						"click-type": "clicked",
+						"object-clicked": "CaixaFala"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 500000000066171,
+			"isOrBlock": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Jogo",
+							"sid": 500000000065623,
+							"parameters": {
+								"instance-variable": "emFala",
+								"comparison": 0,
+								"value": "1"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Jogo",
+							"sid": 500000000065760,
+							"parameters": {
+								"instance-variable": "menuAberto",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "Fala",
+							"sid": 500000000065897,
+							"parameters": [
+								"\"\""
+							]
+						}
+					],
+					"sid": 500000000066034
+				}
+			]
+		},
+		{
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000066445,
+					"parameters": {
+						"instance-variable": "chaveDesafio",
+						"value": "chave <> \"\" ? chave : Jogo.chaveDesafio"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000066582,
+					"parameters": {
+						"instance-variable": "dadoA",
+						"value": "chave <> \"\" ? JSONDesafios.Get(chave & \".dadoA\") : Jogo.dadoA"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000066719,
+					"parameters": {
+						"instance-variable": "dadoB",
+						"value": "chave <> \"\" ? JSONDesafios.Get(chave & \".dadoB\") : Jogo.dadoB"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000066856,
+					"parameters": {
+						"instance-variable": "alvo",
+						"value": "chave <> \"\" ? JSONDesafios.Get(chave & \".alvo\") : Jogo.alvo"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000066993,
+					"parameters": {
+						"instance-variable": "op",
+						"value": "chave <> \"\" ? \"\" : Jogo.op"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000067130,
+					"parameters": {
+						"instance-variable": "ajuste",
+						"value": "chave <> \"\" ? 0 : Jogo.ajuste"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000067267,
+					"parameters": {
+						"instance-variable": "painelAtivo",
+						"value": "1"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "PainelFundo",
+					"sid": 500000000067404,
+					"parameters": {
+						"visibility": "visible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "Dado",
+					"sid": 500000000067541,
+					"parameters": {
+						"visibility": "visible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "BotaoOp",
+					"sid": 500000000067678,
+					"parameters": {
+						"visibility": "visible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "TextoConta",
+					"sid": 500000000067815,
+					"parameters": {
+						"visibility": "visible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "TextoAlvo",
+					"sid": 500000000067952,
+					"parameters": {
+						"visibility": "visible"
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "TextoAlvo",
+					"sid": 500000000068089,
+					"parameters": {
+						"text": "LayoutName = \"Batalha\" ? str(Jogo.alvo) : \"Alvo: \" & str(Jogo.alvo)"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000068226,
+					"parameters": {
+						"instance-variable": "resultado",
+						"value": "(Jogo.op = \"+\" ? Jogo.dadoA + Jogo.dadoB : Jogo.op = \"-\" ? max(Jogo.dadoA, Jogo.dadoB) - min(Jogo.dadoA, Jogo.dadoB) : Jogo.op = \"*\" ? Jogo.dadoA * Jogo.dadoB : Jogo.op = \"/\" ? int(max(Jogo.dadoA, Jogo.dadoB) / min(Jogo.dadoA, Jogo.dadoB)) : 0) + Jogo.ajuste"
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "TextoConta",
+					"sid": 500000000068363,
+					"parameters": {
+						"text": "Jogo.op = \"\" ? str(Jogo.dadoA) & \"  ?  \" & str(Jogo.dadoB) : ((Jogo.op = \"-\") | (Jogo.op = \"/\") ? str(max(Jogo.dadoA, Jogo.dadoB)) & \" \" & (Jogo.op = \"-\" ? \"−\" : \"÷\") & \" \" & str(min(Jogo.dadoA, Jogo.dadoB)) : str(Jogo.dadoA) & \" \" & (Jogo.op = \"*\" ? \"×\" : \"+\") & \" \" & str(Jogo.dadoB)) & (Jogo.ajuste = 1 ? \" + 1\" : Jogo.ajuste = -1 ? \" − 1\" : \"\") & \" = \" & str(Jogo.resultado)"
+					}
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "Dado",
+					"sid": 500000000068500,
+					"parameters": {
+						"animation": "\"faces\"",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "Dado",
+					"sid": 500000000068637,
+					"parameters": {
+						"frame-number": "(Self.slot = 1 ? Jogo.dadoA : Jogo.dadoB) - 1"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "BotaoOp",
+					"sid": 500000000068774,
+					"parameters": {
+						"instance-variable": "habilitado",
+						"value": "((Self.valor = \"/\") & (max(Jogo.dadoA, Jogo.dadoB) % min(Jogo.dadoA, Jogo.dadoB) <> 0)) | ((Self.tipo = \"espada\") & (Jogo.temEspada = 0)) ? 0 : 1"
+					}
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "BotaoOp",
+					"sid": 500000000068911,
+					"parameters": {
+						"animation": "((Self.valor = \"/\") & (Self.habilitado = 0)) ? \"div_off\" : Self.valor = \"+\" ? \"mais\" : Self.valor = \"-\" ? \"menos\" : Self.valor = \"*\" ? \"vezes\" : Self.valor = \"/\" ? \"div\" : Self.valor = \"+1\" ? \"mais1\" : Self.valor = \"-1\" ? \"menos1\" : \"confirmar\"",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "BotaoOp",
+					"sid": 500000000069048,
+					"parameters": {
+						"opacity": "(Self.tipo = \"espada\") & (Jogo.temEspada = 0) ? 0 : 100"
+					}
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "BotaoOp",
+					"sid": 500000000069185,
+					"parameters": {
+						"frame-number": "((Self.tipo = \"op\") & (Self.valor = Jogo.op)) | ((Self.tipo = \"espada\") & (Jogo.ajuste <> 0) & (Self.valor = (Jogo.ajuste = 1 ? \"+1\" : \"-1\"))) ? 1 : 0"
+					}
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 500000000066308,
+					"parameters": {
+						"audio-file": "dado",
+						"loop": "not-looping",
+						"volume": "chave <> \"\" ? -4 : -14",
+						"stereo-pan": "0",
+						"tag-optional": "\"SFX\""
+					}
+				}
+			],
+			"sid": 500000000069322,
+			"functionName": "Painel",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "chave",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"sid": 500000000069459
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-object-clicked",
+					"objectClass": "Mouse",
+					"sid": 500000000069596,
+					"parameters": {
+						"mouse-button": "left",
+						"click-type": "clicked",
+						"object-clicked": "BotaoOp"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000069733,
+					"parameters": {
+						"instance-variable": "painelAtivo",
+						"comparison": 0,
+						"value": "1"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000069870,
+					"parameters": {
+						"instance-variable": "emFala",
+						"comparison": 0,
+						"value": "0"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000070007,
+					"parameters": {
+						"instance-variable": "menuAberto",
+						"comparison": 0,
+						"value": "0"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "BotaoOp",
+					"sid": 500000000070144,
+					"parameters": {
+						"instance-variable": "habilitado",
+						"comparison": 0,
+						"value": "1"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000070281,
+					"parameters": {
+						"instance-variable": "op",
+						"value": "BotaoOp.tipo = \"op\" ? BotaoOp.valor : Jogo.op"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000070418,
+					"parameters": {
+						"instance-variable": "ajuste",
+						"value": "(BotaoOp.tipo = \"espada\") & (Jogo.temEspada = 1) ? (Jogo.ajuste = (BotaoOp.valor = \"+1\" ? 1 : -1) ? 0 : (BotaoOp.valor = \"+1\" ? 1 : -1)) : Jogo.ajuste"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000070555,
+					"parameters": {
+						"instance-variable": "confirmou",
+						"value": "(BotaoOp.tipo = \"confirmar\") & (Jogo.op <> \"\") ? 1 : 0"
+					}
+				},
+				{
+					"callFunction": "Painel",
+					"sid": 500000000070692,
+					"parameters": [
+						"\"\""
+					]
+				}
+			],
+			"sid": 500000000070829
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 500000000070966
+				}
+			],
+			"actions": [
+				{
+					"id": "set-opacity",
+					"objectClass": "PainelConfig",
+					"sid": 500000000071103,
+					"parameters": {
+						"opacity": "Jogo.menuAberto > 0 ? 100 : 0"
+					}
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "PainelConfig",
+					"sid": 500000000071240,
+					"parameters": {
+						"frame-number": "Jogo.menuAberto = 2 ? 1 : 0"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "BotaoUI",
+					"sid": 500000000071377,
+					"parameters": {
+						"opacity": "Self.grupo = \"topo\" ? 100 : Self.grupo = \"menu\" ? (Jogo.menuAberto = 0 ? 100 : 0) : Self.grupo = \"pausa\" ? (Jogo.menuAberto = 1 ? 100 : 0) : (Jogo.menuAberto > 0 ? 100 : 0)"
+					}
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "BotaoUI",
+					"sid": 500000000071514,
+					"parameters": {
+						"frame-number": "Self.acao = \"som\" ? Jogo.mudo : 0"
+					}
+				},
+				{
+					"id": "set-opacity",
+					"objectClass": "TextoAviso",
+					"sid": 500000000071651,
+					"parameters": {
+						"opacity": "Jogo.menuAberto = 1 ? 100 : 0"
+					}
+				}
+			],
+			"sid": 500000000071788
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-object-clicked",
+					"objectClass": "Mouse",
+					"sid": 500000000071925,
+					"parameters": {
+						"mouse-button": "left",
+						"click-type": "clicked",
+						"object-clicked": "BotaoUI"
+					}
+				},
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 500000000072062,
+					"parameters": {
+						"first-value": "BotaoUI.Opacity",
+						"comparison": 4,
+						"second-value": "50"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000072199,
+					"parameters": {
+						"instance-variable": "menuAberto",
+						"value": "BotaoUI.acao = \"config\" ? (Jogo.menuAberto = 0 ? 1 : 0) : BotaoUI.acao = \"controles\" ? 2 : BotaoUI.acao = \"fechar\" ? 0 : ((BotaoUI.acao = \"jogar\") | (BotaoUI.acao = \"continuar\") | (BotaoUI.acao = \"menu\")) ? 0 : Jogo.menuAberto"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000072336,
+					"parameters": {
+						"instance-variable": "mudo",
+						"value": "BotaoUI.acao = \"som\" ? (1 - Jogo.mudo) : Jogo.mudo"
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "TextoAviso",
+					"sid": 500000000072473,
+					"parameters": {
+						"text": "BotaoUI.acao = \"salvar\" ? \"Jogo salvo!\" : \"\""
+					}
+				},
+				{
+					"id": "set-master-volume",
+					"objectClass": "Audio",
+					"sid": 500000000059184,
+					"parameters": {
+						"db": "Jogo.mudo * -100"
+					}
+				}
+			],
+			"sid": 500000000075076,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "BotaoUI",
+							"sid": 500000000072610,
+							"parameters": {
+								"instance-variable": "acao",
+								"comparison": 0,
+								"value": "\"jogar\""
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "BotaoUI",
+							"sid": 500000000072747,
+							"parameters": {
+								"instance-variable": "acao",
+								"comparison": 0,
+								"value": "\"menu\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Jogo",
+							"sid": 500000000072884,
+							"parameters": {
+								"instance-variable": "etapa",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Jogo",
+							"sid": 500000000073021,
+							"parameters": {
+								"instance-variable": "temEspada",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Jogo",
+							"sid": 500000000073158,
+							"parameters": {
+								"instance-variable": "runaAtual",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Jogo",
+							"sid": 500000000073295,
+							"parameters": {
+								"instance-variable": "vidaLia",
+								"value": "20"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Jogo",
+							"sid": 500000000073432,
+							"parameters": {
+								"instance-variable": "vidaTobias",
+								"value": "20"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Jogo",
+							"sid": 500000000073569,
+							"parameters": {
+								"instance-variable": "turno",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Jogo",
+							"sid": 500000000073706,
+							"parameters": {
+								"instance-variable": "emFala",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Jogo",
+							"sid": 500000000073843,
+							"parameters": {
+								"instance-variable": "painelAtivo",
+								"value": "0"
+							}
+						},
+						{
+							"id": "stop",
+							"objectClass": "Audio",
+							"sid": 500000000059732,
+							"parameters": {
+								"tag": "\"BGM\""
+							}
+						},
+						{
+							"id": "go-to-layout-by-name",
+							"objectClass": "System",
+							"sid": 500000000073980,
+							"parameters": {
+								"layout": "BotaoUI.acao = \"jogar\" ? \"Historia\" : \"Menu\""
+							}
+						}
+					],
+					"sid": 500000000074117,
+					"isOrBlock": true
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "BotaoUI",
+							"sid": 500000000074254,
+							"parameters": {
+								"instance-variable": "acao",
+								"comparison": 0,
+								"value": "\"continuar\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "load",
+							"objectClass": "System",
+							"sid": 500000000074391,
+							"parameters": {
+								"slot": "\"lia_save\""
+							}
+						}
+					],
+					"sid": 500000000074528
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "BotaoUI",
+							"sid": 500000000074665,
+							"parameters": {
+								"instance-variable": "acao",
+								"comparison": 0,
+								"value": "\"salvar\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "save",
+							"objectClass": "System",
+							"sid": 500000000074802,
+							"parameters": {
+								"slot": "\"lia_save\""
+							}
+						},
+						{
+							"id": "play",
+							"objectClass": "Audio",
+							"sid": 500000000059595,
+							"parameters": {
+								"audio-file": "acerto",
+								"loop": "not-looping",
+								"volume": "-3",
+								"stereo-pan": "0",
+								"tag-optional": "\"SFX\""
+							}
+						}
+					],
+					"sid": 500000000074939
+				}
+			]
+		}
+	],
+	"sid": 500000000075213
+}

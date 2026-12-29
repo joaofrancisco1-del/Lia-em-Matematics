@@ -1,0 +1,10 @@
+{
+	"name": "TextoAlvo",
+	"plugin-id": "Text",
+	"sid": 500000000024660,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

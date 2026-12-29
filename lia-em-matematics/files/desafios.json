@@ -1,0 +1,18 @@
+{
+  "R1": { "dadoA": 3, "dadoB": 5, "alvo": 8, "tipo": "runa", "solucao": "3 + 5" },
+  "R2": { "dadoA": 6, "dadoB": 4, "alvo": 2, "tipo": "runa", "solucao": "6 - 4" },
+  "R3": { "dadoA": 4, "dadoB": 6, "alvo": 24, "tipo": "runa", "solucao": "4 x 6" },
+  "R4": { "dadoA": 3, "dadoB": 3, "alvo": 1, "tipo": "runa", "solucao": "3 / 3" },
+  "A1": { "dadoA": 3, "dadoB": 4, "alvo": 7, "tipo": "ataque", "solucao": "3 + 4" },
+  "A2": { "dadoA": 6, "dadoB": 2, "alvo": 4, "tipo": "ataque", "solucao": "6 - 2" },
+  "A3": { "dadoA": 6, "dadoB": 3, "alvo": 18, "tipo": "ataque", "solucao": "6 x 3" },
+  "A4": { "dadoA": 6, "dadoB": 2, "alvo": 3, "tipo": "ataque", "solucao": "6 / 2" },
+  "A5": { "dadoA": 5, "dadoB": 4, "alvo": 21, "tipo": "ataque", "solucao": "5 x 4 + 1" },
+  "A6": { "dadoA": 4, "dadoB": 4, "alvo": 1, "tipo": "ataque", "solucao": "4 / 4" },
+  "D1": { "dadoA": 5, "dadoB": 3, "alvo": 8, "tipo": "defesa", "solucao": "5 + 3" },
+  "D2": { "dadoA": 4, "dadoB": 3, "alvo": 12, "tipo": "defesa", "solucao": "4 x 3" },
+  "D3": { "dadoA": 6, "dadoB": 1, "alvo": 6, "tipo": "defesa", "solucao": "6 x 1 ou 6 / 1" },
+  "D4": { "dadoA": 6, "dadoB": 4, "alvo": 2, "tipo": "defesa", "solucao": "6 - 4" },
+  "D5": { "dadoA": 5, "dadoB": 5, "alvo": 24, "tipo": "defesa", "solucao": "5 x 5 - 1" },
+  "D6": { "dadoA": 6, "dadoB": 6, "alvo": 12, "tipo": "defesa", "solucao": "6 + 6" }
+}

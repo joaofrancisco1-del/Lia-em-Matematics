@@ -1,0 +1,10 @@
+{
+	"name": "TextoFala",
+	"plugin-id": "Text",
+	"sid": 500000000020687,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

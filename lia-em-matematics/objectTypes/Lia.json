@@ -1,0 +1,123 @@
+{
+	"name": "Lia",
+	"plugin-id": "Sprite",
+	"sid": 500000000007398,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "dir",
+			"type": "string",
+			"initialValue": "frente",
+			"desc": "",
+			"show": true,
+			"sid": 500000000005617
+		},
+		{
+			"name": "correndo",
+			"type": "number",
+			"initialValue": 0,
+			"desc": "",
+			"show": true,
+			"sid": 500000000005754
+		},
+		{
+			"name": "escudo",
+			"type": "number",
+			"initialValue": 0,
+			"desc": "",
+			"show": true,
+			"sid": 500000000005891
+		},
+		{
+			"name": "dashTimer",
+			"type": "number",
+			"initialValue": 0,
+			"desc": "",
+			"show": true,
+			"sid": 500000000006028
+		},
+		{
+			"name": "recargaDash",
+			"type": "number",
+			"initialValue": 0,
+			"desc": "",
+			"show": true,
+			"sid": 500000000006165
+		},
+		{
+			"name": "dashDX",
+			"type": "number",
+			"initialValue": 1,
+			"desc": "",
+			"show": true,
+			"sid": 500000000006302
+		},
+		{
+			"name": "dashDY",
+			"type": "number",
+			"initialValue": 0,
+			"desc": "",
+			"show": true,
+			"sid": 500000000006439
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "EightDir",
+			"name": "8Direction",
+			"sid": 500000000006576
+		},
+		{
+			"behaviorId": "bound",
+			"name": "BoundToLayout",
+			"sid": 500000000006713
+		},
+		{
+			"behaviorId": "scrollto",
+			"name": "ScrollTo",
+			"sid": 500000000006850
+		},
+		{
+			"behaviorId": "Flash",
+			"name": "Flash",
+			"sid": 500000000006987
+		},
+		{
+			"behaviorId": "Timer",
+			"name": "Timer",
+			"sid": 500000000007124
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 14,
+						"height": 10,
+						"originX": 0.5,
+						"originY": 1.0,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1010,
+						"useCollisionPoly": false,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 500000000007261,
+				"name": "Default",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 10
+			}
+		],
+		"subfolders": []
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"name": "TextoVidaTobias",
+	"plugin-id": "Text",
+	"sid": 500000000029729,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

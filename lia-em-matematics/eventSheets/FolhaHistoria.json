@@ -1,0 +1,178 @@
+{
+	"name": "FolhaHistoria",
+	"events": [
+		{
+			"eventType": "comment",
+			"text": "Prólogo (etapa 0: quadros 1-3) e Final (etapa 7: quadros 1-4) com música CC0 e retorno ao Menu"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "FolhaComum"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-completed",
+					"objectClass": "AJAX",
+					"sid": 500000000099736,
+					"parameters": {
+						"tag": "\"desafios\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "stop",
+					"objectClass": "Audio",
+					"sid": 500000000099462,
+					"parameters": {
+						"tag": "\"BGM\""
+					}
+				},
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 500000000099599,
+					"parameters": {
+						"audio-file": "santuario_sinos",
+						"loop": "looping",
+						"volume": "-5",
+						"stereo-pan": "0",
+						"tag-optional": "\"BGM\""
+					}
+				},
+				{
+					"id": "set-animation",
+					"objectClass": "QuadroHistoria",
+					"sid": 500000000099873,
+					"parameters": {
+						"animation": "Jogo.etapa = 0 ? \"prologo\" : \"final\"",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "QuadroHistoria",
+					"sid": 500000000100010,
+					"parameters": {
+						"frame-number": "0"
+					}
+				},
+				{
+					"callFunction": "Fala",
+					"sid": 500000000100147,
+					"parameters": [
+						"Jogo.etapa = 0 ? \"prologo_1\" : \"final_1\""
+					]
+				}
+			],
+			"sid": 500000000100284
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000100421,
+					"parameters": {
+						"instance-variable": "falaFim",
+						"comparison": 0,
+						"value": "1"
+					}
+				},
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 500000000100558,
+					"parameters": {
+						"first-value": "QuadroHistoria.AnimationFrame",
+						"comparison": 2,
+						"second-value": "Jogo.etapa = 0 ? 2 : 3"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000100695,
+					"parameters": {
+						"instance-variable": "falaFim",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "QuadroHistoria",
+					"sid": 500000000100832,
+					"parameters": {
+						"frame-number": "QuadroHistoria.AnimationFrame + 1"
+					}
+				},
+				{
+					"callFunction": "Fala",
+					"sid": 500000000100969,
+					"parameters": [
+						"(Jogo.etapa = 0 ? \"prologo_\" : \"final_\") & str(QuadroHistoria.AnimationFrame + 1)"
+					]
+				}
+			],
+			"sid": 500000000101106
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Jogo",
+					"sid": 500000000101243,
+					"parameters": {
+						"instance-variable": "falaFim",
+						"comparison": 0,
+						"value": "1"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000101380,
+					"parameters": {
+						"instance-variable": "falaFim",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Jogo",
+					"sid": 500000000101517,
+					"parameters": {
+						"instance-variable": "etapa",
+						"value": "Jogo.etapa = 0 ? 1 : 0"
+					}
+				},
+				{
+					"id": "stop",
+					"objectClass": "Audio",
+					"sid": 500000000101654,
+					"parameters": {
+						"tag": "\"BGM\""
+					}
+				},
+				{
+					"id": "go-to-layout-by-name",
+					"objectClass": "System",
+					"sid": 500000000101791,
+					"parameters": {
+						"layout": "Jogo.etapa = 1 ? \"Bosque\" : \"Menu\""
+					}
+				}
+			],
+			"sid": 500000000101928
+		}
+	],
+	"sid": 500000000102065
+}
